@@ -151,8 +151,8 @@ function _solve(tr, o) {
   const bob = walking ? -G.bob * leg * (o.gait === 'run' ? (.5 + .5 * Math.sin(wk * TAU)) : (.5 + .5 * Math.cos(wk * 2 * TAU))) : 0;
   const HpS = [-len * .34, -L + leg * .45 * crouch + bob], SpS = [len * .32, -L - len * .04 + leg * .5 * crouch + bob];
   const D = Math.hypot(SpS[0] - HpS[0], SpS[1] - HpS[1]);
-  const HpQ = [-len * .4, -chest * .5], dyQ = L - chest * .05 - chest * .5, SpQ = [HpQ[0] + Math.sqrt(Math.max(.1, D * D - dyQ * dyQ)), -(L - chest * .05)];
-  const HpL = [-len * .36 + curl * len * .1, -chest * .42 - curl * chest * .2], SpL = [len * .3 - curl * len * .12, -chest * .45 - curl * chest * .18];
+  const HpQ = [-len * .42, -chest * .55], yS = leg * .85 + chest * .45, dyQ = yS - chest * .55, SpQ = [HpQ[0] + Math.sqrt(Math.max(.1, D * D - dyQ * dyQ)), -yS];
+  const HpL = [-len * .36 + curl * len * .08, -chest * .42 - curl * chest * .16], SpL = [len * .3 - curl * len * .14, -chest * .45 - curl * chest * .14];
   const Hp = [HpS[0] * wst + HpQ[0] * sit + HpL[0] * lie, HpS[1] * wst + HpQ[1] * sit + HpL[1] * lie];
   const Sp = [SpS[0] * wst + SpQ[0] * sit + SpL[0] * lie, SpS[1] * wst + SpQ[1] * sit + SpL[1] * lie];
   if (o.gait === 'run' && walking) { const p = .06 * Math.sin(wk * TAU + 1); Sp[1] -= p * len; Hp[1] += p * len; }
@@ -163,7 +163,7 @@ function _solve(tr, o) {
     const hind = i % 2 === 0, root = hind ? Hp : Sp, rootS = hind ? HpS : SpS;
     const g = walking ? _paw(G, wk + G.off[i]) : [idle[i], 0];
     const pS = [rootS[0] + g[0] * leg - (hind ? leg * .1 : 0), g[1] * leg];
-    const pQ = hind ? [HpQ[0] + leg * (i === 0 ? .62 : .5) + len * .04, 0] : [SpQ[0] + leg * (i === 1 ? .06 : -.1), 0];
+    const pQ = hind ? [HpQ[0] + leg * (i === 0 ? .58 : .46) + len * .06, 0] : [SpQ[0] + leg * (i === 1 ? .08 : -.1), 0];
     const pL = hind ? [HpL[0] + leg * (i === 0 ? .4 : .25) * (1 - curl * .5), 0] : [SpL[0] + leg * (i === 1 ? .72 : .55) * (1 - curl * .75), 0];
     const paw = [pS[0] * wst + pQ[0] * sit + pL[0] * lie, pS[1] * wst + pQ[1] * sit + pL[1] * lie];
     const tot = L * (hind ? 1.13 : 1.05), l1 = tot * (hind ? .56 : .52), l2 = tot - l1, ik = _ik(root, paw, l1, l2, 1);
@@ -174,11 +174,11 @@ function _solve(tr, o) {
   const hd = clamp(o.head || 0, -1, 1);
   A += hd > 0 ? hd * 46 : hd * 82; hp += hd > 0 ? hd * 62 : hd * 46;
   A = lerp(A, -75, curl); hp = lerp(hp, -18, curl);
-  const rl = lerp(hl, len * .4, curl), ch = chest * lerp(1, 1.3, curl), NB = _add(M, _rot([rl * .62, -ch * .18], pitch));
+  const rl = lerp(hl, len * .43, curl), ch = chest * lerp(1, 1.18, curl), NB = _add(M, _rot([rl * .62, -ch * .18], pitch));
   const headBob = walking ? -bob * .5 : 0, nod = walking && o.gait !== 'run' ? Math.sin(wk * 2 * TAU + 1) * 2.5 : 0;
   const nk = neck * (1 - .35 * curl), tuck = curl > .5;
-  const HC = tuck ? _add(M, [rl * .5, ch * .5 - tr.head * .4]) : [NB[0] + nk * Math.cos(A * _deg), NB[1] - nk * Math.sin(A * _deg) + headBob];
-  if (tuck) hp = -6;
+  const HC = tuck ? _add(M, [rl * .62, ch * .5 - tr.head * .4]) : [NB[0] + nk * Math.cos(A * _deg), NB[1] - nk * Math.sin(A * _deg) + headBob];
+  if (tuck) hp = -24;
   const tailRoot = _add(M, _rot([-rl * .78, lerp(-ch * .2, ch * .34, curl)], pitch));
   return { Hp, Sp, M, pitch, hl, rl, ch, legs, NB, HC, A, headPitch: hp + nod, tailRoot, sit, lie, curl, tuck, crouch, wst, walking, G, wk };
 }
@@ -210,7 +210,12 @@ function _side(x, y, u, o, tr, rs, sw, J, col, dark, light, far, shade, seed, di
     const rootIn = _mix(Lg.root, Lg.joint, -.15);
     const band = _band([rootIn, Lg.joint, Lg.paw], s => s < .5 ? lerp(w0, w1, s * 2) : lerp(w1, w2, (s - .5) * 2), 3);
     const pw = ellPts(Lg.paw[0] + legW * .32, Lg.paw[1] - legW * .26, legW * .66, legW * .3, 12, J * .3);
-    const sock = pat.patch > .3 && (i % 3 === 0);
+    const sock = pat.patch > .3 && (i % 3 === 0), hk = seg(P.sit + P.lie, .3, .75);
+    if (Lg.hind && !Lg.far && hk > 0) {   // haunch: the folded thigh, a rounded shape resting on the ground
+      const hc = [Lg.root[0] + legW * .5, Math.min(Lg.root[1] + chest * .12, -chest * .3)], hx = chest * .4, hy = chest * .3;
+      const hp = _fur(ellPts(hc[0], hc[1], hx, hy, 18, J * .5, -.25), u * .1 * (.3 + shag), [[.3, .6]], curly);
+      paint(hp, { wash: c, washOp: 255 * hk, ink: null }); if (hk > .35) inkLine(hp.concat([hp[0]]), sw * hk, PAL.ink, 'ink', .4);
+    }
     paint(pw, { wash: sock ? light : c, washOp: 255, ink: PAL.ink, sw: sw * .75 });
     paint(band, { wash: c, washOp: 255, ink: null });
     inkLine(band, sw * (Lg.far ? .8 : 1), PAL.ink, 'ink', .4);
@@ -265,7 +270,8 @@ function _tail(P, tr, o, seed) {
   const tp = clamp(o.tail ?? 0, -1, 1), curl = tr.tailCurl * (1 - clamp(-tp)), n = 5, segL = tr.tailL / n;
   let th = (tp < 0 ? lerp(156, 78, -tp) : lerp(156, 232, tp)) + curl * (60 - 40 * clamp(-tp)), turn = tp < 0 ? -8 : lerp(9, 0, tp);
   turn = lerp(turn, -40, curl);
-  if (P.curl > 0) { th = lerp(th, 30, P.curl); turn = lerp(turn, -22, P.curl); }
+  if (P.curl > 0) { th = lerp(th, 12, P.curl); turn = lerp(turn, -20, P.curl); }
+  if (P.sit > 0) { th = lerp(th, 172, P.sit); turn = lerp(turn, -5, P.sit); }
   if (P.walking && o.gait === 'run') th = lerp(th, 195, .5);
   if (P.lie > 0 && P.curl < .5) th = lerp(th, 165, P.lie * .7);
   const wag = clamp(o.wag || 0) * 24 * Math.sin(T * TAU * 5.5 + seed), sway = 3.5 * Math.sin(T * TAU * .45 + seed * 1.3) + (P.walking ? 4 * Math.sin(P.wk * TAU) : 0);
@@ -273,7 +279,7 @@ function _tail(P, tr, o, seed) {
   const pts = [P.tailRoot]; let p = P.tailRoot;
   for (let i = 0; i < n; i++) {
     const s = (i + 1) / n, a = (th + turn * i + (wag + sway + kick) * s * s * 1.6) * _deg;
-    p = [p[0] + Math.cos(a) * segL, p[1] + Math.sin(a) * segL]; pts.push(p);
+    p = [p[0] + Math.cos(a) * segL, Math.min(p[1] + Math.sin(a) * segL, -tr.legW * .6 * tr.tailBush)]; pts.push(p);
   }
   return pts;
 }
@@ -295,18 +301,18 @@ function _earPts(len, w, hang, fold, dirY) {
 const JAW = { closed: 0, smile: 0, open: .34, pant: .3, howl: .52, carry: .17 };
 function _head(P, tr, o, rs, sw, J, col, dark, light, seed, u) {
   const h = tr.head, sk = tr.skull, sn = tr.snout, snW = tr.snoutW, pat = tr.pat, pr = -P.headPitch * _deg;
-  const mir = P.tuck ? -1 : 1, HS = p => _add(P.HC, _rot([p[0] * mir, p[1]], pr));
+  const HS = p => _add(P.HC, _rot(p, pr));
   const tipX = h * .38 + sn, yTT = -h * (.06 + .12 * snW), yTB = yTT + h * .42 * snW, hinge = [h * .08, h * .2];
   const m = o.mouth || 'closed', open = (JAW[m] || 0) * (o.mouthK ?? 1);
   const jr = p => _add(hinge, _rot([p[0] - hinge[0], p[1] - hinge[1]], open));
   const ctrl = [[-h * .2, h * .36], [-h * .52, h * .05], [-h * .36, -h * (.36 + .08 * sk)], [h * .02, -h * (.46 + .06 * sk)], [h * (.3 - .04 * sk), -h * (.27 - .08 * sk)],
                 [h * .34 + sn * .5, lerp(-h * (.27 - .08 * sk), yTT, .55)], [tipX, yTT], jr([tipX + h * .02, yTB]), jr([h * .36 + sn * .45, h * (.14 + .22 * snW)]), jr([h * .08, h * .34])];
-  push(); translate(P.HC[0], P.HC[1]); rotate(pr); scale(mir, 1);
+  push(); translate(P.HC[0], P.HC[1]); rotate(pr);
   const jc = p => [p[0] + jit(J * .7), p[1] + jit(J * .7)];
   const dense = _loop(ctrl.map(jc), 5), face = _fur(dense, u * .13 * (.3 + tr.shag), [[0, .13], [.9, 1]], tr.curly);
   const ear = (base, flop, near, k) => {
     rs('ear' + k);
-    const perk = clamp(o.perk || 0), back = clamp(o.earsBack || 0);
+    const perk = clamp(o.perk || 0), back = clamp(o.earsBack ?? (o.mouth === 'howl' ? .35 : 0));
     const flick = Math.max(0, Math.sin(T * 1.9 + seed * 3 + k * 2) - .93) * 14 * 18, kick = o.events ? ring(T, o.events, 6, 16) * 12 : 0;
     const hang = ease(seg(flop, .55, 1)), fold = flop < .6 ? flop / .6 : Math.max(0, 1 - (flop - .6) / .25);
     const ang = lerp(-100 + perk * 22 - back * 70, -262 + back * 30, hang) + flick + kick + Math.sin(T * TAU * .3 + seed + k) * 2;
@@ -368,22 +374,25 @@ function _eye(r, o, tr, sw, sx, seed, col) {
   if (e === 'closed') line([[-rx, ry * .05], [0, ry * .55], [rx, ry * .05]], 1.1, .6);
   else if (e === 'happy') line([[-rx, ry * .35], [0, -ry * .65], [rx, ry * .35]], 1.15, .6);
   else {
-    paint(ellPts(0, 0, rx, ry, 16, 0, sx * .16 * (1 - rnd)), { wash: tr.iris, washOp: 255, ink: PAL.ink, sw: sw * .6 });
-    const pr = r * (.42 + .4 * rnd) * (e === 'wide' ? .8 : 1), px = lk[0] * rx * .3 * sx, py = (lk[1] + (e === 'worried' ? -.3 : 0)) * ry * .3;
-    paint(ellPts(px, py, pr * .8, pr, 12), { wash: PAL.ink, ink: null });
-    paint(ellPts(px - pr * .35 * sx, py - pr * .4, r * .22, r * .18, 8), { wash: PAL.cream, washOp: 230, ink: null });
+    // amber almond with a thin ring for wolves; round dog eyes are one dark disc with almost no ring
+    paint(ellPts(0, 0, rx, ry, 16, 0, sx * .16 * (1 - rnd)), { wash: tr.iris, washOp: 255, ink: PAL.ink, sw: sw * (.55 - .38 * rnd) });
+    const pr = r * (.42 + .3 * rnd) * (e === 'wide' ? .8 : 1), px = lk[0] * rx * .3 * sx, py = (lk[1] + (e === 'worried' ? -.3 : 0)) * ry * .3;
+    paint(ellPts(px, py, pr * .8, pr, 12), { wash: mixCol(PAL.ink, tr.iris, rnd * .25), ink: null });
+    // catchlights: one clear cream spot up-front, a tiny one opposite
+    paint(ellPts(px - pr * .38 * sx, py - pr * .42, r * (.24 + .1 * rnd), r * (.2 + .08 * rnd), 10), { wash: PAL.cream, washOp: 250, ink: null });
+    paint(ellPts(px + pr * .42 * sx, py + pr * .38, r * .1, r * .085, 6), { wash: PAL.cream, washOp: 210, ink: null });
     if (e === 'sleepy') {
       paint([[-rx * 1.2, -ry * 1.3], [rx * 1.2, -ry * 1.3], [rx * 1.15, ry * .05], [0, ry * .22], [-rx * 1.15, ry * .05]], { wash: col, washOp: 255, ink: null });
       line([[-rx * 1.05, ry * .02], [0, ry * .24], [rx * 1.05, ry * .02]], 1, .5);
     }
   }
-  // brow: worried raises the inner end (toward the nose); brow tufts fan up from it
-  const by = -ry - r * .55, inner = e === 'worried' ? -r * .75 : e === 'happy' ? -r * .2 : 0, outer = e === 'worried' ? r * .15 : e === 'sleepy' ? r * .3 : 0;
-  const b0 = [-sx * rx * 1.15, by + outer], b1 = [sx * rx * 1.15, by + inner - (e === 'sleepy' ? -r * .3 : 0)];
+  // brow: well above the eye, never across it. Worried raises the inner end (toward the nose). Round-eyed dogs get a
+  // short light brow; tr.brow replaces it with 2–3 separate bristles fanning up.
+  const by = -ry - r * (.8 + .35 * rnd), inner = e === 'worried' ? -r * .7 : e === 'happy' ? -r * .2 : 0, outer = e === 'worried' ? r * .15 : e === 'sleepy' ? r * .3 : 0;
+  const bl = rx * (1.1 - .4 * rnd), b0 = [-sx * bl, by + outer], b1 = [sx * bl, by + inner - (e === 'sleepy' ? -r * .3 : 0)];
   if (tr.brow > .05) {
-    for (let k = 0; k < 3; k++) { const p = _mix(b0, b1, .2 + k * .3); line([p, [p[0] - sx * r * (.3 + .2 * hash(k + seed)) , p[1] - r * (.8 + .3 * hash(k * 3 + 1)) * tr.brow]], 1.1, 0); }
-    line([b0, b1], .9, .3);
-  } else line([b0, b1], .85, .3);
+    for (let k = 0; k < 3; k++) { const p = _mix(b0, b1, .15 + k * .35), q = [p[0] - sx * r * (.25 + .2 * hash(k + seed)), p[1] - r * (.7 + .3 * hash(k * 3 + 1)) * tr.brow]; line([[p[0] + sx * r * .08, p[1] + r * .1], q], .95, 0); }
+  } else line([b0, b1], .85 - .35 * rnd, .3);
 }
 
 // ---------- front view ----------
@@ -441,7 +450,7 @@ function _front(x, y, u, o, tr, rs, sw, J, col, dark, light, far, shade, seed, d
   const face = _fur(_loop(faceC, 5), u * .14 * (.4 + tr.shag), [[.2, .42], [.58, .8]], tr.curly);
   const ear = (s, flop, k) => {
     rs('ear' + k);
-    const perk = clamp(o.perk || 0), back = clamp(o.earsBack || 0);
+    const perk = clamp(o.perk || 0), back = clamp(o.earsBack ?? (o.mouth === 'howl' ? .35 : 0));
     const flick = Math.max(0, Math.sin(T * 1.9 + seed * 3 + k * 2) - .93) * 14 * 18 * s, kick = o.events ? ring(T, o.events, 6, 16) * 12 * s : 0;
     const hang = ease(seg(flop, .55, 1)), fold = flop < .6 ? flop / .6 : Math.max(0, 1 - (flop - .6) / .25);
     const up = -90 + s * (16 - perk * 10 + back * 62) + (s < 0 ? 360 : 0), down = 90 + s * (-18 + back * 45);   // each ear swings outward, never across the face
@@ -468,7 +477,8 @@ function _front(x, y, u, o, tr, rs, sw, J, col, dark, light, far, shade, seed, d
   const mzC = [[0, mY - h * .03], [mw * .5, mY + h * .02], [mw * .9, mY + mB * .35], [mw, mY + mB * .66], [mw * .72, mY + mB * .94], [0, mY + mB + h * .02], [-mw * .72, mY + mB * .94], [-mw, mY + mB * .66], [-mw * .9, mY + mB * .35], [-mw * .5, mY + h * .02]].map(jc);
   paint(_loop(mzC, 4), { wash: muz > .01 ? mixCol(col, light, muz) : col, washOp: 255, ink: PAL.ink, sw: sw * .8 });
   if (open > .05) {
-    paint(ellPts(0, noseY + h * .24, mw * .55, h * .14 * open, 14, J * .5), { wash: '#4A1F2A', ink: PAL.ink, sw: sw * .6 });
+    if (m === 'howl') paint(ellPts(0, noseY + h * .21, mw * .3, h * .1 * Math.min(open, 1.2), 14, J * .5), { wash: '#4A1F2A', ink: PAL.ink, sw: sw * .6 });
+    else paint(ellPts(0, noseY + h * .24, mw * .5, h * .12 * Math.min(open, 1), 14, J * .5), { wash: '#4A1F2A', ink: PAL.ink, sw: sw * .6 });
     if (m === 'pant') { rs('tongue'); const wob = Math.sin(T * TAU * 2.2 + seed) * h * .03; paint(_band([[0, noseY + h * .24], [0, noseY + h * .4], [wob, noseY + h * .62]], s => mw * .55 * (1 - .15 * s), 4), { wash: PAL.rose, washOp: 255, ink: PAL.ink, sw: sw * .6 }); }
   } else {
     const smile = m === 'smile' ? h * .08 : 0;

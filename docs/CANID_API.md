@@ -47,14 +47,14 @@ Presets in `CANIDS`: `wolf ember frost biscuit pup husky collie dachshund poodle
 | `walk` | cycle phase (1 = one stride) | legs cycle only when set. `walk: t * 1.2` for a walk, `t * 2` trot, `t * 3` run |
 | `gait` | `'walk' 'trot' 'run' 'sneak'` | walk = lateral 4-beat, trot = diagonal pairs, run = bound, sneak = low and slow. Body bob, head counter-bob, tail stream included |
 | `sit`, `lie`, `crouch` | 0..1 | blend freely. `lie` = sphinx, head up |
-| `curl` | 0..1 | curled asleep (implies lie). Past .5 the head tucks nose-to-tail and the tail wraps under the chin: cross .5 quickly or under a hold |
+| `curl` | 0..1 | curled asleep (implies lie): round body, head resting on the front paws, tail wrapped along the belly to the chin. Past .5 the head drops onto the paws: cross .5 quickly or under a hold. Pair with `eyes: 'closed'` |
 | `head` | −1..1 | −1 nose to the ground (sniff/eat), +1 nose to the sky (howl) |
 | `tilt` | −1..1 | the head tilt, **front view only** |
 | `look` | `[x, y]` or x, −1..1 | pupil direction |
 | `earsBack`, `perk` | 0..1 | flattened back (fear) / forward and alert |
 | `tail` | −1..1 | −1 tucked, 0 hanging, 1 held high. `tailCurl` trait curls a high tail over the back |
 | `wag` | 0..1 | wag amount, ~5.5 Hz from `T` |
-| `mouth` | `'closed' 'open' 'pant' 'howl' 'carry' 'smile'` | `mouthK` 0..1 scales the jaw opening (animate a bark) |
+| `mouth` | `'closed' 'open' 'pant' 'howl' 'carry' 'smile'` | `mouthK` 0..1 scales the jaw opening (animate a bark). `howl` sets `earsBack` .35 unless you pass it |
 | `mouthProp(u, sw)` | hook | called at the mouth in head space (+x along the snout, flipped with the body) so a bone follows the head |
 | `eyes` | `'open' 'closed' 'happy' 'wide' 'sleepy' 'worried'` | auto blinks on open/wide/worried, offset by `seed` |
 | `seed` | number | de-syncs blinks, breathing, tail sway, ear flicks between animals |
@@ -84,8 +84,8 @@ Teal inheritance threads: parent `chest` → pup `chest`. Labels: above `top`.
 - Everything visual is a trait: there is no `wolfness` switch. A wolf becomes a dog only through `mixTraits`.
 - Ears: `earFlop` between .2 and .6 folds the tip (collie/dane), above .85 hangs. Both views agree.
 - The front and side views are different drawings; cut between them or hide the switch under a turn/wipe.
-- `curl` flips the head at .5 (see above). Sitting in the side view keeps the shoulder high (front legs straight): if you
-  want a slumped sit, add `crouch: .2`.
+- Sitting: chest up on straight front legs, back sloping to a rounded haunch on the ground, tail lying behind. For a
+  slumped sit add `crouch: .2`; for a curled-round tail use a preset with `tailCurl`.
 - `sneak` and `run` add their own crouch/neck offsets; `sit`/`lie` blend over a gait, so set `walk: undefined` when parked.
 - Emotes ignore `flip` for their glyphs but are placed on the head's side.
 
