@@ -41,11 +41,12 @@
     spot(PACK[3].x, seg(t, tWhite - .2, tWhite + .3) * (1 - seg(t, L('s03d').t0 + .5, L('s03d').t0 + 1)));
 
     // the pinecone: falls, bounces once, lands with a puff of snow
-    if (t > tDrop) {
-      const k = seg(t, tDrop, tLand), b = t > tLand ? Math.max(0, Math.sin(seg(t, tLand, tLand + .3) * Math.PI)) * 18 : 0;
+    {
+      // it hangs on the branch from the start, wobbles, then drops
+      const k = seg(t, tDrop, tLand), wob0 = t < tDrop ? .25 * Math.sin(t * 40) * seg(t, tDrop - .5, tDrop) : 0, b = t > tLand ? Math.max(0, Math.sin(seg(t, tLand, tLand + .3) * Math.PI)) * 18 : 0;
       const px = cone[0] + (t > tLand ? 6 * seg(t, tLand, tLand + .3) : 0), py = lerp(655, cone[1], easeIn(k)) - b;
       boilSeed('s03 cone');
-      paint(ellPts(px, py - 26, 20, 30, 14, 1.5, .3 * Math.sin(t * 3) * (1 - seg(t, tLand, tLand + .4))), { wash: '#8A5A36', ink: PAL.ink, sw: 1 });
+      paint(ellPts(px, py - 26, 20, 30, 14, 1.5, wob0 + .3 * Math.sin(t * 3) * seg(t, tDrop, tLand) * (1 - seg(t, tLand, tLand + .4))), { wash: '#8A5A36', ink: PAL.ink, sw: 1 });
       for (let i = 0; i < 4; i++) inkLine([[px - 16, py - 44 + i * 12], [px, py - 36 + i * 12], [px + 16, py - 44 + i * 12]], .6, PAL.ink, 'inkfine', .3);
       const puff = seg(t, tLand, tLand + .7);
       if (puff > 0 && puff < 1) for (let i = 0; i < 7; i++) {
@@ -88,8 +89,8 @@
         } else if (w.id === 'ember') {
           const f = seg(t, tLand + .3, tLand + .7), stand = seg(t, tEmber + .32, tEmber + .8), step = ease(seg(t, tEmber + .6, tEmber + 1.6)) * -80;
           // a drawn turn toward the pinecone: side → front → side facing left
-          const tt = tEmber + .15, view = t > tt && t < tt + .17 ? 'front' : 'side';
-          o = { ...o, sit: (o.sit ?? 0) * (1 - stand), perk: f, look: [t > tt ? -.2 : -.8, .6], head: -.25 * f, flip: t >= tt + .17, view };
+          const tt = tEmber + .15;
+          o = { ...o, sit: (o.sit ?? 0) * (1 - stand), perk: f, look: [t > tt ? -.2 : -.8, .6], head: -.25 * f, ...canidTurn(t, tt, true) };
           if (stand > 0) {
             x += step; if (step < 0 && step > -80) { o.walk = -step / (1.53 * w.tr.leg * w.u); o.gait = 'walk'; }
             const sniff = seg(t, word('s03g', 'calmer') - .1, word('s03g', 'calmer') + .4);
@@ -109,25 +110,27 @@
   }
 
   // Next spring at the den: Ember, her mate, and four pups that each got a mix of traits.
-  const PUPS = [.15, .35, .7, .85].map((k, i) => ({ tr: vary(pupOf(mixTraits(CANIDS.ember, dark, k)), 40 + i, .08), k, x: 760 + i * 150, seed: 20 + i }));
+  const PUPS = [.1, .3, .72, .9].map((k, i) => ({ tr: vary(pupOf(mixTraits(CANIDS.ember, dark, k)), 40 + i, .08), k, x: [880, 1060, 1260, 1440][i], seed: 20 + i }));
   function den(t, lt, dur) {
     const tPups = word('s03h', 'pups'), tInh = word('s03h', 'inheriting'), tMom = word('s03i', 'mom'), tDad = word('s03i', 'dad'), tDiff = word('s03i', 'different');
-    camBegin(960 + 20 * Math.sin(t * .2), 600, 1.02 + .02 * seg(t, S('s03')[0], S1));
+    camBegin(1080 + 15 * Math.sin(t * .2), 760, 1.22 + .04 * seg(t, L('s03h').t0, S1));
     iceAgeValley(t, { moon: [300, 170], snowfall: .12, mammoths: false });
     // the den: a low earth-and-rock mound under a pine root, dark mouth on the left
     boilSeed('s03 den');
-    paint([[330, 960], [360, 860], [440, 800], [560, 790], [650, 830], [700, 900], [720, 965]], { wash: '#6B5B55', fill: '#4E423F', fillOp: 90, bleed: .1, tex: .6, ink: PAL.ink, sw: 1, curv: .4 });
-    paint(ellPts(470, 930, 70, 48, 18, 2), { wash: '#2A2230', ink: PAL.ink, sw: .8 });
-    paint([[330, 960], [720, 965], [700, 975], [340, 975]], { wash: mixCol(PAL.snow, PAL.dusk, .25), ink: null });
-    const E = canid(620, Y, U * 1.35, { tr: CANIDS.ember, lie: 1, head: .1, seed: 4, look: [.5, .2], eyes: t > tDiff ? 'happy' : 'open', tail: .1, boilKey: 'den ember' });
-    const D = canid(1500, Y - 10, U * 1.35, { tr: dark, seed: 2, flip: true, head: .05, look: [-.4, .3], tail: .2, wag: .3 * seg(t, tDad, tDad + .4), boilKey: 'den dad' });
+    paint([[40, 960], [70, 850], [150, 780], [270, 765], [360, 805], [410, 885], [430, 965]], { wash: '#6B5B55', fill: '#4E423F', fillOp: 90, bleed: .1, tex: .6, ink: PAL.ink, sw: 1, curv: .4 });
+    paint(ellPts(300, 925, 62, 44, 18, 2), { wash: '#2A2230', ink: PAL.ink, sw: .8 });
+    const E = canid(600, Y, U * 1.2, { tr: CANIDS.ember, lie: 1, head: .1, seed: 4, look: [.5, .2], eyes: t > tDiff ? 'happy' : 'open', tail: .1, boilKey: 'den ember' });
+    const D = canid(1700, Y - 6, U * 1.2, { tr: dark, seed: 2, flip: true, head: .05, look: [-.4, .3], tail: .2, wag: .3 * seg(t, tDad, tDad + .4), boilKey: 'den dad' });
     const pupAt = [];
     for (const [i, p] of PUPS.entries()) {
       const t0 = tPups - .4 + i * .28, k = seg(t, t0, t0 + .8);
       if (k <= 0) continue;
-      const [x, y] = arcPt([470, 930], [p.x, Y], 70, easeOut(k)), hop = t0 + 1.2 + hash(i) * 2;
-      let o = { tr: p.tr, seed: p.seed, boilKey: 'pup' + i, tail: .5, wag: .4, look: [i < 2 ? -.6 : .6, .2] };
-      if (k < 1) o = { ...o, walk: k * 2, gait: 'run' };
+      const [x, y] = arcPt([300, Y + 14], [p.x, Y + 14], 25, easeOut(k)), hop = t0 + 1.2 + hash(i) * 2;
+      // the two with Mom's blaze turn to face her (a drawn turn through the front view); the others face Dad
+      const tt = t0 + .85, faceMom = i < 2;
+      let o = { tr: p.tr, seed: p.seed, boilKey: 'pup' + i, tail: .5, wag: .4, look: [faceMom ? .3 : .6, .2],
+        ...(faceMom ? canidTurn(t, tt, true, .12) : {}) };
+      if (k < 1) o = { ...o, walk: (p.x - 300) * easeOut(k) / (4.5 * p.tr.leg * U * .95), gait: 'run' };
       // "every pup is a little different": each one does its own thing
       if (t > tDiff - .3) {
         const d = t - tDiff + .3;
@@ -136,12 +139,12 @@
         if (i === 2) o = { ...o, head: .9 * seg(d, 0, .4), mouth: 'howl', eyes: 'closed' };
         if (i === 3) o = { ...o, lie: seg(d, 0, .5), eyes: 'sleepy', emote: 'zzz', emoteK: seg(d, .5, .9), emoteAge: d };
       }
-      pupAt.push(canid(x, y - (t > hop && t < hop + .5 ? 30 * Math.sin(seg(t, hop, hop + .5) * Math.PI) : 0), U * 1.05, o));
+      pupAt.push(canid(x, y - (t > hop && t < hop + .5 ? 30 * Math.sin(seg(t, hop, hop + .5) * Math.PI) : 0), U * .95, o));
     }
     // teal threads: Ember to the pups with her blaze, then Dad to the darker pups
     if (pupAt.length === 4) {
-      threads(E.chest, [pupAt[0].chest, pupAt[1].chest], seg(t, tInh + .3, tInh + 1.3), { key: 'mom' });
-      threads(D.chest, [pupAt[2].chest, pupAt[3].chest], seg(t, tDad - .1, tDad + .9), { key: 'dad' });
+      threads(E.chest, [pupAt[0].chest, pupAt[1].chest], seg(t, tInh + .3, tInh + 1.3), { key: 'mom', sw: 2.4 });
+      threads(D.chest, [pupAt[2].chest, pupAt[3].chest], seg(t, tDad - .1, tDad + .9), { key: 'dad', sw: 2.4 });
       if (t > tMom - .2 && t < tMom + .5) glow(...E.chest, 90, PAL.teal, .6 * Math.sin(seg(t, tMom - .2, tMom + .5) * Math.PI));
     }
     camEnd();

@@ -61,3 +61,36 @@ Open every image with the Read tool and look. Check: does each read land on its 
 clear; do feet touch the ground and held things touch mouths; any pops, snaps, twinning or jitter; any text other
 than the named labels; anything under the caption band; every seam transitions. Fix and look again. Budget at least
 one sheet per shot, a strip for every key motion and transition, and a crop for every face that carries the story.
+
+## Seams between scenes
+
+Scene files are owned by different painters, so seams follow one rule. At a boundary time `tb = S('sNN')[0]`:
+- the earlier scene's last shot, for `t > tb - .55`: `flushLetters(); paperWipe(seg(t, tb - .55, tb + .55));`
+- the later scene's first shot, for `t < tb + .55`: `paperWipe(.5 + (t - tb) / 1.1);` (after `camEnd()`, last).
+
+Exceptions (both sides owned by the same painter, or specified here):
+- s02 → s03: s02 ends by pushing the camera into the last album page's photo until it fills the frame. That photo is a
+  simple painting of the same night valley (dark blue sky, moon upper right near [1540, 190], pale snowy hills). s03
+  opens on the real valley at zoom 1.14 settling to 1.0, so the cut reads as entering the picture. No wipe.
+- s03 → s04, s06 → s07: the owning painter chooses.
+- The first frame of s01 opens with an iris from paper; the last frame of s08 ends with an iris out to paper.
+
+## Lessons from the test scene (s03)
+
+`src/scenes/s03.js` is the reference scene: read it before writing yours. What the test taught us:
+- **Size.** Adult canids need `u` ≥ 22 even in wide shots; push the camera (zoom 1.8–2.2) for the character a line is
+  about. A row of adults needs ~14u between centres. Pups: `pupOf(...)` at about 0.95 × the parents' `u`.
+- **Nothing pops into existence.** A thing that is about to act is on screen before it acts (the pinecone hangs on the
+  branch and wobbles before it drops). Characters enter by walking, running, hopping out of something, or a camera move.
+- **Turning around** uses `canidTurn()`, never a bare `flip` change.
+- **Readable demonstrations.** Teal threads at `sw: 2.4`. A highlight is a soft `glow()` pool under the character plus
+  a small action (stand tall, puff the chest), keyed to the word.
+- **Cause, then reaction.** Offset reactions 0.1–0.4 s after the cause, and stagger characters with `hash(i)` so
+  nobody reacts in unison.
+- **Keep every helper inside your IIFE.** Top-level names collide across files (`_rot` did).
+- **Walking speed matches the legs:** `walk: distance / (k * tr.leg * u)` with k from CANID_API.md, so paws don't slide.
+- Frames cost 130–210 ms here. Stay under ~1 s.
+- **Sound:** `sound(...)` calls at the end of the file, not inside shots. Ambience loops with `{ loop: true, dur }`.
+  Existing effects are in `assets/sfx/SFX_LIST.md`. For a new effect, add a line under your scene's heading there
+  (`name | description | seconds`) and use it; it gets generated after merge. You can't hear anything: don't try to
+  build the mix. Render clips without sound.

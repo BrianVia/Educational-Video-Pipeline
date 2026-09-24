@@ -73,6 +73,11 @@ For close-ups of a sitting (or standing) animal: `sit`, `crouch`, `head` (−1 d
 below), `tilt`, `look`, `eyes`, `mouth` (+ `mouthProp` at the chin), `earsBack`, `perk`, `tail`/`wag` (curl peeks beside
 the haunch, straight tails lie on the ground), `emote`. No gaits, `lie` or `curl` in this view (they read as `sit`).
 
+### Turning around
+
+`canidTurn(t, t0, toLeft, dur = .17)` returns `{ view, flip }`: side view, then the front view for `dur` seconds, then the
+side view facing the other way. Never flip a side-view animal between two frames without it.
+
 ## Anchors (return value)
 
 In the caller's coordinate space (use `toScreen()` if you need screen space under a camera):

@@ -590,3 +590,7 @@ function emote(kind, x, y, s, k = 1, age = T) {
 function heartPts(cx, cy, r, n = 22) {
   const p = []; for (let i = 0; i < n; i++) { const a = i / n * TAU; p.push([cx + 16 * Math.pow(Math.sin(a), 3) * r / 16, cy - (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) * r / 16]); } return p;
 }
+
+// A drawn turn for a side-view animal: side → front (for dur s) → side facing the other way, like a cartoon turnaround.
+// Spread it into canid(): canid(x, y, u, { ...o, ...canidTurn(t, t0, true) }) turns to face left at t0.
+function canidTurn(t, t0, toLeft, dur = .17) { return { view: t > t0 && t < t0 + dur ? 'front' : 'side', flip: t >= t0 + dur ? toLeft : !toLeft }; }
