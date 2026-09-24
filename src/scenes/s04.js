@@ -104,6 +104,9 @@
     const g = seg(t, tWolf, tWolf + .4) * (1 - seg(t, tCome + .4, tCome + 1.4)), g2 = seg(t, tWolf + .25, tWolf + .65) * (1 - seg(t, tCome + .6, tCome + 1.6));
     if (g > 0) { glow(...EA.eye, 22, PAL.amber, .9 * g); paint(ellPts(EA.eye[0], EA.eye[1], 3.5, 2.5, 8), { wash: PAL.glowC, washOp: 255 * g, ink: null }); }
     if (g2 > 0) { glow(...FA.eye, 22, PAL.amber, .9 * g2); paint(ellPts(FA.eye[0], FA.eye[1], 3.5, 2.5, 8), { wash: PAL.glowC, washOp: 255 * g2, ink: null }); }
+    // "this one": the arrow names Frost, then Ember, then both again in the question; it leaves as the pause begins
+    const over = a => [a.top[0], a.top[1] - 16];
+    pointer(t, [[tFrost, over(FA)], [word('s04e', 'ember'), over(EA)], [tFq, over(FA)], [tEq, over(EA)]], { tOut: Math.max(tEq + 1.2, tQ[0] + .4), size: 150, key: 's04' });
     camEnd();
     wipeIn(lt);
     wipeOut(t, tSpring, { dir: -1 });

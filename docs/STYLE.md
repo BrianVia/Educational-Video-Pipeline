@@ -58,6 +58,8 @@ Soft, saturated, never pure black or white. Use these names (in `PAL`), and mix 
   wolf getting closer to people.
 - **Teal thread = inheritance.** A soft painted teal line runs from a parent to its pups when the story is about traits
   being passed down. Never use teal lines for anything else.
+- **Rose arrow = "this one".** A painted rose arrow (`pointer()`) touches whatever the narrator is naming, one thing
+  at a time, and leaves before any participation pause. Never use rose arrows for anything else.
 - **A page = one generation.** The family album's pages are the unit of time. Page frames are cream with an ochre edge.
 
 ## Characters

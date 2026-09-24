@@ -59,7 +59,7 @@
     }
 
     // the pack trots in, stops, and sits in a row
-    const tArrive = S0 + 3.4;
+    const tArrive = S0 + 3.4, A = {};
     for (const [i, w] of PACK.entries()) {
       const d = hash(i * 13) * .5, k = seg(t, S0 - .3 + d * .3, tArrive + d), dist = (1 - ease(k)) * 1900;
       const moving = k < 1, x0 = w.x - dist;
@@ -103,8 +103,12 @@
         } else if (w.id === 'young') o = { ...o, crouch: .4 * seg(t, tLand, tLand + .2) * (1 - seg(t, tLand + 1.5, tLand + 2.5)), earsBack: .6 * (1 - seg(t, tLand + 1, tLand + 2.5)), look: [-.8, .2] };
         else o = { ...o, perk: seg(t, tLand, tLand + .3), look: [.9, .3] };
       }
-      canid(x, Y + (w.id === 'young' ? 6 : 0), w.u, o);
+      A[w.id] = canid(x, Y + (w.id === 'young' ? 6 : 0), w.u, o);
     }
+    // "this one": the rose arrow touches each wolf as it's named (head, back, then the white chest patch)
+    const up = (p, d = 14) => [p[0], p[1] - d];
+    pointer(t, [[word('s03c', 'this', 0), up(A.big.top)], [word('s03c', 'this', 1), up(A.dark.back, 6), -.35], [word('s03c', 'this', 2), [A.ember.chest[0] + 18, A.ember.chest[1] - 6], .75]],
+      { tOut: word('s03d', 'traits') - .35, size: 150, key: 's03' });
     camEnd();
     label('TRAITS', 960, 170, { t, tIn: word('s03d', 'traits'), tOut: L('s03e').t0 + 1.2 });
     // out: a paper wipe into the next generation

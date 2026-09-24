@@ -663,3 +663,31 @@ function paperWipe(p, o = {}) {
   inkLine(P.slice(0, n + 1), .7, mixCol(PAL.cream, PAL.ink, .25), 'inkfine', .3);
   if (p > .5) inkLine(P.slice(n + 1), .7, mixCol(PAL.cream, PAL.ink, .25), 'inkfine', .3);
 }
+
+// ---------- pointer: the arrow for "this one" ----------
+// pointer(t, stops, o): a painted rose arrow that points at whatever the narrator is naming. stops = [[t, [x, y], ang?], ...] in
+// time order, where [x, y] is the spot the tip touches (just above a head, at an ear). It pops in at the first stop,
+// glides on a small arc to each next stop, bobs while it waits, and folds away at o.tOut (default last stop + 2.2 s).
+// Pass positions from this frame's anchors so it follows a moving animal. Works inside a camera (world coords).
+// o.size (px, default 120), o.from (angle the arrow comes from, radians from straight up; default −.5 = upper left);
+// a stop's optional third value overrides the angle for that stop.
+function pointer(t, stops, o = {}) {
+  if (!stops.length || t < stops[0][0]) return;
+  const tOut = o.tOut ?? stops[stops.length - 1][0] + 2.2, out = seg(t, tOut, tOut + .3);
+  if (out >= 1) return;
+  let i = 0; while (i + 1 < stops.length && t >= stops[i + 1][0]) i++;
+  const glide = o.glide ?? .45, g = i > 0 ? ease(seg(t, stops[i][0], stops[i][0] + glide)) : 1;
+  const a = stops[Math.max(0, i - (g < 1 ? 1 : 0))][1], b = stops[i][1];
+  const [x, y] = g < 1 ? arcPt(a, b, 60, g) : b;
+  const size = o.size ?? 120, appear = backOut(seg(t, stops[0][0], stops[0][0] + .3)) * (1 - ease(out));
+  const land = spring(t, stops[i][0] + (i > 0 ? glide : .3), 7, 16), bob = 7 * Math.sin((t - stops[0][0]) * TAU * 1.2);
+  const angOf = k => stops[k][2] ?? o.from ?? -.5, ang = lerp(angOf(Math.max(0, i - (g < 1 ? 1 : 0))), angOf(i), g) + .08 * land;
+  boilSeed('pointer ' + (o.key ?? ''));
+  push(); translate(x, y - Math.abs(bob) - 6); rotate(ang); scale(appear);
+  // the shaft: a tapered, slightly bent ribbon ending at the head; the tip sits at (0, 0) and the arrow rises above it
+  const shaft = [[0, -size * .3], [size * .06, -size * .6], [0, -size]];
+  paint(ribbon(shaft, size * .16, size * .11), { wash: PAL.rose, ink: PAL.ink, sw: 1.1, curv: .3 });
+  paint([[0, 0], [size * .21, -size * .34], [-size * .21, -size * .34]], { wash: PAL.rose, ink: PAL.ink, sw: 1.1 });
+  paint(ribbon([[-size * .02, -size * .38], [size * .03, -size * .62], [-size * .01, -size * .9]], size * .04, size * .03), { wash: mixCol(PAL.rose, PAL.cream, .55), ink: null });
+  pop();
+}

@@ -112,6 +112,7 @@
       }
     }
 
+    let HERO = null;
     if (t > Q1 - 1) {
       // ---- generations later: some foxes come to the fence wagging; about half act like dogs, the rest stay shy ----
       const friendly = [
@@ -146,7 +147,7 @@
             push(); translate(x, cy); scale(1, flip); rotate(.05 * Math.sin(t * 9) * seg(t, tAsk + .6, tAsk + .9)); translate(-x, -cy);
             canid(x, y, U, { ...o, lie: drop, sit: 0, head: .25 * drop, eyes: 'happy', mouth: 'smile', emote: null, mouthK: 1, tail: .6, wag: 1, noShadow: true, look: [-.3, -.6] });
             pop();
-          } else canid(x, y, U, o);
+          } else { const a = canid(x, y, U, o); if (i === 2) HERO = a; }
         });
       }
       const shy = [[1730, 1, 0], [1850, 2, 1], [1960, 0, 0], [2060, 1, 1]];
@@ -176,6 +177,9 @@
       const look = t < tCr ? [.7, .15] : t < Q0 ? [.6, .45] : t < Q1 ? kf(t, [[Q0, [.6, .45]], [Q0 + 1.6, [.8, .1]], [Q0 + 3, [.5, .5]], [Q1, [.7, .3]]]) : [.7, .35];
       scientist(620 + step, Y + 1.5 * Math.sin(t * 1.8) - bob - giggle, 300, { pose: t < tCr ? 'stand' : 'crouch', face, look, t, key: 'sci', hands: t < tCr ? null : { R: hand } });
     }
+    // "this one": the arrow touches each changed trait on the hero fox as it's named: ear, tail, spots
+    if (HERO) pointer(t, [[tFloppy - .15, [HERO.top[0], HERO.top[1] - 8], -.4], [tCurly - .15, [HERO.tailTip[0], HERO.tailTip[1] - 10], .5], [tSpotty - .15, [HERO.back[0], HERO.back[1] + 18], 0]],
+      { tOut: tSpotty + 1.4, size: 130, key: 's06' });
     camEnd();
     label('1959', 1230, 250, { t, tIn: tYear, tOut: tYear + 4.2, sub: 'SIBERIA' });
     // "after many generations?": album pages blow in from the right, turn over the farm faster and faster, and fly off

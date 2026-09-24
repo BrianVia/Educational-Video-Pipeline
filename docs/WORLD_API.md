@@ -74,6 +74,9 @@ paint the person with `hands.R` on `handle`, then `sledHandle(x, y, s, {flip})`.
   p0 pops at the start, at p1 when k ≥ .86, a bright tip while drawing. `o.sag` .16 (bulge, fraction of length, sign
   flips side), `o.wave` .015, `o.sw` 1.5, `o.key`. `threads(p0, [[x,y]…], k, o)`: one parent to several pups, threads
   staggered by `o.stagger` .12, sag alternating sides. Cost ≈ 3 each.
+- `pointer(t, stops, o)`: the rose "this one" arrow. `stops = [[t, [x, y]], ...]` (tip positions from this frame's
+  anchors), pops in at the first stop, glides on an arc between stops, bobs, folds away at `o.tOut` (last stop + 2.2 s).
+  `o.size` 120, `o.from` (approach angle, radians from straight up, −.5), `o.key`. World coords, works in a camera.
 - `paperWipe(p, o)`: a torn cream sheet slides across, `o.dir` 1 (from the left) or −1. Cover at p=.5, gone by p=1.
   Screen space, outside a camera; call `flushLetters()` first if the shot has labels. Cost ≈ 4.
 - Years and dates: use `label('15,000+ YEARS AGO', …)` and `label('1959', …, {sub: 'SIBERIA'})`.

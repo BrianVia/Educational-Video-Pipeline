@@ -164,7 +164,7 @@
 
     if (t > tBreeds - .8) {
       // the breeds gather from both sides, then each gets its word
-      const dogs = [];
+      const dogs = [], A = {};
       for (const [i, [name, tr, spot, side, t0, cps]] of LINEUP.entries()) {
         const from = side < 0 ? -320 : 2240, speed = 4.5 * tr.leg * 26 * cps, dur = Math.abs(spot - from) / speed, k = seg(t, t0, t0 + dur);
         if (k <= 0) continue;
@@ -186,9 +186,16 @@
             if (x < -340) continue;
           }
         }
-        dogs.push([y, () => canid(x, y, 26, o)]);
+        dogs.push([y, () => { A[name] = canid(x, y, 26, o); }]);
       }
       dogs.sort((a, b) => a[0] - b[0]).forEach(([, fn]) => fn());
+      // "this one": the arrow names each breed on its word, and leaves as the greyhound sprints off
+      if (t > tTiny - .1 && t < tSpeedy + .8 && A.grey) {
+        const over = (a, d = 14) => [a.top[0], a.top[1] - d];
+        const e = .25;   // the names come fast: land a beat before each word
+        pointer(t, [[tTiny - e, over(A.chi)], [tGiant - e, over(A.dane)], [tCurly - e, over(A.poodle)], [tFluffy - e, over(A.collie)], [tStretchy - e, over(A.dachs)], [tSpeedy - .35, over(A.grey)]],
+          { tOut: tSpeedy + .1, size: 140, glide: .28, key: 's07' });
+      }
     }
     camEnd();
     // three jobs, one picture each, popping in on the word and folding away on "picked"
