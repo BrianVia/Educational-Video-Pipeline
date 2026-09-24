@@ -24,9 +24,12 @@ label_pop | a very soft paper flick, like a card being placed on a table | 0.5
 
 ## s03
 
+cheese_munch | a small dog snapping up a bit of cheese and chewing once, quick and cute | 1
 
 ## s04
 
+bone_toss | a bone tossed underhand onto a pile of scraps: a soft whoosh and a small clatter of bones on snow | 1.5
+spring_birds | a quiet spring meadow: light birdsong and a soft breeze in grass, loopable | 15
 
 ## s05
 
