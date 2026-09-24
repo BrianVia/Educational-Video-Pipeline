@@ -18,6 +18,7 @@ label_pop | a very soft paper flick, like a card being placed on a table | 0.5
 
 ## s01
 
+dog_snore | a small dog's soft gentle snore, two slow sleepy breaths, cute, quiet | 3
 
 ## s02
 
