@@ -72,23 +72,23 @@
   function emberPage(px, py, pw, ph) {
     const t = T;
     backdrop(px, py, pw, ph, 'ember');
-    const fx = px + pw * .16, fy = py + ph * .57;
+    const fx = px + pw * .07, fy = py + ph * .52;   // the fire sits back and to the left, well clear of Ember
     firePool(px, py, pw, ph, fx, fy, pw * .2, t);
-    hideTent(px + pw * .1, py + ph * .46, ph * .11, { fireX: fx });
+    hideTent(px + pw * .02, py + ph * .44, ph * .1, { fireX: fx });
     campfire(fx, fy, ph * .08, t);
     flames(fx, fy - ph * .005, ph * .08, t);   // campfire()'s curved flame shapes don't paint under this zoom, so paint plain ones
     const u = pw / 62, gy = py + ph * .51, calm = seg(t, tCalm - .1, tCalm + .5);
     const at = [];
     for (let i = 0; i < 3; i++) {
-      const x = px + pw * (.4 + i * .2), d = hash(i * 5) * .2;
+      const x = px + pw * (.5 + i * .17), d = hash(i * 5) * .2;
       let o = { tr: GROWN[i], sit: 1, flip: true, seed: 60 + i, boilKey: 'grown' + i, noShadow: true, look: [-.5, .2], tail: .2 };
       if (i === 0) o = { ...o, sit: 1 - calm, lie: calm, eyes: calm > .5 ? 'sleepy' : 'open' };
       if (i === 1) o = { ...o, eyes: calm > .3 ? 'happy' : 'open', wag: .4 * calm, tail: .4 };
       if (i === 2) o = { ...o, mouth: calm > .2 && calm < .9 ? 'open' : 'closed', mouthK: Math.sin(calm * Math.PI), head: -.1 + .15 * Math.sin(calm * Math.PI), events: [tCalm + d] };
       flatShadow(x, gy, u); at.push(canid(x, gy, u, o));
     }
-    flatShadow(px + pw * .22, gy, u * 1.1);
-    const E = canid(px + pw * .22, gy, u * 1.1, { tr: CANIDS.ember, sit: 1, seed: 4, boilKey: 'ember5', noShadow: true, look: [.7, .2], head: .05, tail: .2, eyes: t > tCalm ? 'happy' : 'open' });
+    flatShadow(px + pw * .3, gy, u * 1.1);
+    const E = canid(px + pw * .3, gy, u * 1.1, { tr: CANIDS.ember, sit: 1, seed: 4, boilKey: 'ember5', noShadow: true, look: [.7, .2], head: .05, tail: .2, eyes: t > tCalm ? 'happy' : 'open' });
     threads(E.chest, at.map(a => a.chest), seg(t, tInherit + .1, tInherit + 1.3), { key: 'inh', sw: .5, sag: .22 });
   }
 
