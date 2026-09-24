@@ -22,6 +22,8 @@ dog_snore | a small dog's soft gentle snore, two slow sleepy breaths, cute, quie
 
 ## s02
 
+dog_hop_rug | a small dog hopping onto a thick rug, one soft padded thump and a little scuff of claws | 1
+dog_sniff | a small dog sniffing curiously, two or three quick nose sniffs, close | 1
 
 ## s03
 
