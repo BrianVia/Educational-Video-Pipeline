@@ -33,9 +33,16 @@ label_pop | a very soft paper flick, like a card being placed on a table | 0.5
 
 ## s06
 
+fox_yips | a few short high fox yips and chirps, excited and playful, not alarmed | 2
+fox_whimper | a fox whimpering softly for attention, small and puppyish, two or three whines | 2
+tail_thump | a happy dog tail thumping and rustling against snow and wire, a few quick beats | 1.5
 
 ## s07
 
+sled_run | wooden sled runners hissing over packed snow with a team of dogs panting and harness jingling, loopable | 8
+sheep_bleats | two or three sheep bleating in a meadow, gentle | 2
+bark_friendly | one friendly medium-sized dog bark, bright and short | 1
+meadow_birds | bright sunny meadow with songbirds, bees and a light breeze in grass, loopable | 20
 
 ## s08
 
