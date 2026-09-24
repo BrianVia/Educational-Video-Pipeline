@@ -67,6 +67,8 @@ async function openPage(tag = '') {
     const ok = await page.evaluate(name => { if (!LOOPS[name]) return false; window.LOOP = LOOPS[name]; return true; }, args.loop);
     if (!ok) { console.error(`no loop named "${args.loop}"`); process.exit(1); }
   }
+  // p5.brush can drop a wash from the first frame a fresh page paints, so every page paints two throwaway frames first.
+  await page.evaluate(async () => { const L = window.LOOP ? window.LOOP.len : DUR; await window.renderAt(L * .37); await window.renderAt(L * .71); });
   return page;
 }
 const frameOf = async (page, t, type, q) => {
