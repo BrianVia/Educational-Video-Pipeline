@@ -21,6 +21,8 @@ label_pop | a very soft paper flick, like a card being placed on a table | 0.5
 
 ## s02
 
+dog_hop_rug | a small dog hopping onto a thick rug, one soft padded thump and a little scuff of claws | 1
+dog_sniff | a small dog sniffing curiously, two or three quick nose sniffs, close | 1
 
 ## s03
 
