@@ -85,10 +85,13 @@
 
   // ---- scratch: big single poses for checking ----
   LOOPS.big = t => {
-    paper(); groundLine(700);
-    canid(380, 700, 34, { tr: CANIDS.ember, seed: 1, boilKey: 'a', curl: 1, eyes: 'closed' });
-    canid(1000, 700, 34, { tr: CANIDS.biscuit, seed: 2, boilKey: 'b', curl: 1, eyes: 'closed', emote: 'zzz' });
-    canid(1550, 700, 34, { tr: CANIDS.ember, seed: 3, boilKey: 'c', sit: 1, head: .2, tail: .3 });
+    paper(); groundLine(520); groundLine(960);
+    canid(300, 520, 30, { tr: CANIDS.biscuit, seed: 1, boilKey: 'a', sit: 1, tail: .3, wag: .5, eyes: 'open', look: [.3, -.4] });
+    canid(900, 520, 30, { tr: CANIDS.ember, seed: 2, boilKey: 'b', sit: 1, tail: .1 });
+    canid(1500, 520, 30, { tr: CANIDS.foxTame, seed: 3, boilKey: 'c', sit: 1, mouth: 'smile' });
+    canid(300, 960, 30, { tr: CANIDS.biscuit, seed: 4, boilKey: 'd', curl: 1, eyes: 'closed', emote: 'zzz' });
+    canid(900, 960, 30, { tr: pupOf(CANIDS.ember), seed: 5, boilKey: 'e', curl: 1, eyes: 'closed' });
+    canid(1500, 960, 30, { tr: CANIDS.ember, seed: 6, boilKey: 'f', lie: 1, eyes: 'sleepy' });
   };
   LOOPS.big.len = 2;
   LOOPS.gait = t => {
