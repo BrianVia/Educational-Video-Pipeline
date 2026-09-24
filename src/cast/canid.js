@@ -444,7 +444,7 @@ function _front(x, y, u, o, tr, rs, sw, J, col, dark, light, far, shade, seed, d
   rs('head');
   const HC = [0, yNeck - h * .42 + hd * (hd > 0 ? -h * .12 : h * .1)], tilt = (o.tilt || 0) * .42;
   push(); translate(0, yNeck + neck * .1); rotate(tilt); translate(0, HC[1] - (yNeck + neck * .1));
-  const hu = clamp(hd), hdn = clamp(-hd), mw = h * (.2 + .26 * snoutW), mY = -h * .08 - hu * h * .3 + hdn * h * .1, eyeY = -h * .12 + hu * h * .14 - hdn * h * .08, mB = h * .4 + sn * .3 * (1 - .4 * sk), noseY = mY + mB * lerp(.64, .1, hu);
+  const hu = clamp(hd), hdn = clamp(-hd), mw = h * (.2 + .26 * snoutW), mY = -h * .08 - hu * h * .3 + hdn * h * .1, eyeY = -h * .19 + hu * h * .14 - hdn * h * .08, mB = h * .4 + sn * .3 * (1 - .4 * sk), noseY = mY + mB * lerp(.64, .1, hu);
   const cheek = h * (.5 + .04 * sk), chin = h * (.12 + .14 * sk);
   const faceC = [[0, -h * .5], [h * .42, -h * .36], [cheek, -h * .08], [h * (.36 + .06 * sk), h * .28], [chin, h * .46], [-chin, h * .46], [-h * (.36 + .06 * sk), h * .28], [-cheek, -h * .08], [-h * .42, -h * .36]].map(jc);
   const face = _fur(_loop(faceC, 5), u * .14 * (.4 + tr.shag), [[.2, .42], [.58, .8]], tr.curly);
@@ -474,7 +474,7 @@ function _front(x, y, u, o, tr, rs, sw, J, col, dark, light, far, shade, seed, d
   // muzzle, nose, mouth
   rs('mouth');
   const m = o.mouth || 'closed', open = (JAW[m] || 0) * (o.mouthK ?? 1) / .34, muz = Math.max(pat.blaze, pat.mask);
-  const mzC = [[0, mY - h * .03], [mw * .5, mY + h * .02], [mw * .9, mY + mB * .35], [mw, mY + mB * .66], [mw * .72, mY + mB * .94], [0, mY + mB + h * .02], [-mw * .72, mY + mB * .94], [-mw, mY + mB * .66], [-mw * .9, mY + mB * .35], [-mw * .5, mY + h * .02]].map(jc);
+  const mzC = [[0, mY + h * .05], [mw * .5, mY + h * .08], [mw * .9, mY + mB * .35], [mw, mY + mB * .66], [mw * .72, mY + mB * .94], [0, mY + mB + h * .02], [-mw * .72, mY + mB * .94], [-mw, mY + mB * .66], [-mw * .9, mY + mB * .35], [-mw * .5, mY + h * .02]].map(jc);
   paint(_loop(mzC, 4), { wash: muz > .01 ? mixCol(col, light, muz) : col, washOp: 255, ink: PAL.ink, sw: sw * .8 });
   if (open > .05) {
     if (m === 'howl') paint(ellPts(0, noseY + h * .21, mw * .3, h * .1 * Math.min(open, 1.2), 14, J * .5), { wash: '#4A1F2A', ink: PAL.ink, sw: sw * .6 });
@@ -489,7 +489,7 @@ function _front(x, y, u, o, tr, rs, sw, J, col, dark, light, far, shade, seed, d
   paint(ellPts(-h * .04, noseY - h * .03, h * .03, h * .02, 6), { wash: PAL.cream, washOp: 200, ink: null });
   // eyes (the right eye's nose side is -x)
   rs('eyes');
-  for (const s of [-1, 1]) { push(); translate(s * h * .27, eyeY); _eye(tr.eye * h, o, tr, sw, -s, seed + (s > 0 ? 0 : .01), col); pop(); }
+  for (const s of [-1, 1]) { push(); translate(s * h * .29, eyeY); _eye(tr.eye * h, o, tr, sw, -s, seed + (s > 0 ? 0 : .01), col); pop(); }
   if (tr.earFlop2 >= .75) ear(-1, tr.earFlop2, 2);
   if (tr.earFlop >= .75) ear(1, tr.earFlop, 1);
   rs('prop');
@@ -500,7 +500,7 @@ function _front(x, y, u, o, tr, rs, sw, J, col, dark, light, far, shade, seed, d
   const top = [x, y + HC[1] - h * .5];
   if (o.emote) emote(o.emote, top[0] + dir * h * .75, top[1] - h * .6, u * .95, o.emoteK ?? 1, o.emoteAge ?? T);
   const S = p => [x + dir * p[0], y + p[1]], tp = tailP[tailP.length - 1];
-  return { nose: S([0, HC[1] + noseY]), mouth: S([0, HC[1] + noseY + h * .2]), eye: S([h * .27, HC[1] + eyeY]), top, head: S(HC), chest: S([0, lerp(yTop, yBot, .4)]), tailTip: S(tp), back: S([0, yTop]) };
+  return { nose: S([0, HC[1] + noseY]), mouth: S([0, HC[1] + noseY + h * .2]), eye: S([h * .29, HC[1] + eyeY]), top, head: S(HC), chest: S([0, lerp(yTop, yBot, .4)]), tailTip: S(tp), back: S([0, yTop]) };
 }
 
 // ---------- emotes ----------
