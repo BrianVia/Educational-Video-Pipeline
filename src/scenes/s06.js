@@ -93,7 +93,8 @@
             // her pups run in from the right and gather at her side; the teal thread says they are hers
             const chests = [];
             PUPTR.forEach((tr, j) => {
-              const t0 = tBecome - .1 + j * .17, k = ease(seg(t, t0, t0 + .9)), px = lerp(1750, 1085 + j * 88, k), py = yy + 8 + (j - 1) * 5;
+              const t0 = tBecome - .1 + j * .17, k = ease(seg(t, t0, t0 + .9)), px = lerp(1750, 1085 + j * 88, k);
+              let py = yy + 8 + (j - 1) * 5;
               if (k <= 0) return;
               let po = { tr, seed: 10 + j, boilKey: 'pup' + j, flip: true, tail: .5, wag: .5, look: [-.5, .2], eyes: t > tParents + .8 ? 'happy' : 'open' };
               if (k < 1) { po.walk = (1750 - px) / (4.5 * tr.leg * 24); po.gait = 'run'; }
