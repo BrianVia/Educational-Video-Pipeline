@@ -1,0 +1,170 @@
+{
+ "chunks": [
+  {
+   "text": "[Intro] cozy night at home, curious and a little funny",
+   "duration_ms": 40553,
+   "positive_styles": [
+    "instrumental",
+    "children's storybook animation score",
+    "gentle",
+    "warm",
+    "soft dynamics under narration",
+    "84 BPM",
+    "celesta",
+    "pizzicato strings",
+    "soft acoustic guitar"
+   ],
+   "negative_styles": [
+    "vocals",
+    "singing",
+    "choir",
+    "heavy drums",
+    "electronic",
+    "distortion",
+    "loud brass",
+    "horror"
+   ],
+   "context_adherence": "high"
+  },
+  {
+   "text": "[Verse] looking through an old family album, nostalgic, then mysterious as the pages fly back in time",
+   "duration_ms": 38665,
+   "positive_styles": [
+    "music box",
+    "warm strings",
+    "harp glissando"
+   ],
+   "negative_styles": [
+    "vocals",
+    "singing",
+    "choir",
+    "heavy drums",
+    "electronic",
+    "distortion",
+    "loud brass",
+    "horror"
+   ],
+   "context_adherence": "high"
+  },
+  {
+   "text": "[Verse] a snowy Ice Age valley at night, wonder, calm and cold",
+   "duration_ms": 66724,
+   "positive_styles": [
+    "sustained soft strings",
+    "harp",
+    "sparse flute"
+   ],
+   "negative_styles": [
+    "vocals",
+    "singing",
+    "choir",
+    "heavy drums",
+    "electronic",
+    "distortion",
+    "loud brass",
+    "horror"
+   ],
+   "context_adherence": "high"
+  },
+  {
+   "text": "[Bridge] wolves at the edge of a campfire, quiet gentle suspense, then warm",
+   "duration_ms": 70060,
+   "positive_styles": [
+    "low warm drone",
+    "soft frame drum heartbeat",
+    "cello"
+   ],
+   "negative_styles": [
+    "vocals",
+    "singing",
+    "choir",
+    "heavy drums",
+    "electronic",
+    "distortion",
+    "loud brass",
+    "horror"
+   ],
+   "context_adherence": "high"
+  },
+  {
+   "text": "[Build] generations passing, time flowing, slowly building wonder",
+   "duration_ms": 71192,
+   "positive_styles": [
+    "harp arpeggios",
+    "strings",
+    "glockenspiel"
+   ],
+   "negative_styles": [
+    "vocals",
+    "singing",
+    "choir",
+    "heavy drums",
+    "electronic",
+    "distortion",
+    "loud brass",
+    "horror"
+   ],
+   "context_adherence": "high"
+  },
+  {
+   "text": "[Verse] a playful science experiment with foxes on a snowy farm",
+   "duration_ms": 61062,
+   "positive_styles": [
+    "pizzicato strings",
+    "clarinet",
+    "light woodblock"
+   ],
+   "negative_styles": [
+    "vocals",
+    "singing",
+    "choir",
+    "heavy drums",
+    "electronic",
+    "distortion",
+    "loud brass",
+    "horror"
+   ],
+   "context_adherence": "high"
+  },
+  {
+   "text": "[Chorus] a joyful parade of many kinds of dogs in a sunny meadow",
+   "duration_ms": 43277,
+   "positive_styles": [
+    "bright acoustic ensemble",
+    "ukulele",
+    "bouncy bass"
+   ],
+   "negative_styles": [
+    "vocals",
+    "singing",
+    "choir",
+    "heavy drums",
+    "electronic",
+    "distortion",
+    "loud brass",
+    "horror"
+   ],
+   "context_adherence": "high"
+  },
+  {
+   "text": "[Outro] back home under the moon, the opening theme returns as a lullaby and resolves",
+   "duration_ms": 42358,
+   "positive_styles": [
+    "soft piano",
+    "celesta",
+    "warm strings"
+   ],
+   "negative_styles": [
+    "vocals",
+    "singing",
+    "choir",
+    "heavy drums",
+    "electronic",
+    "distortion",
+    "loud brass",
+    "horror"
+   ],
+   "context_adherence": "high"
+  }
+ ]
+}

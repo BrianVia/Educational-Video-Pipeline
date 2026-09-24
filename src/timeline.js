@@ -71,7 +71,11 @@ function brushWipe(p, cols = [PAL.clayDk, PAL.clay]) {
 
 // ---------- sound ----------
 // Scenes place sound effects at load time (not inside shot functions): sound('fire_crackle', S('s04')[0], { gain: -18 }).
-// name → assets/sfx/<name>.mp3; t in video seconds; gain in dB; dur trims it (s); fade (s) fades in and out.
+// name → assets/sfx/<name>.mp3; t in video seconds; gain in dB; dur trims it (s); fade (s) fades in and out;
+// loop: true repeats it to fill dur (for ambiences: room tone, wind, fire; dur required).
 // tools/mix.mjs reads this list (via render.mjs --sounds) and mixes it with the narration and the score.
 const SOUNDS = [];
-const sound = (name, t, o = {}) => SOUNDS.push({ name, t, gain: o.gain ?? 0, dur: o.dur ?? null, fade: o.fade ?? 0 });
+const sound = (name, t, o = {}) => {
+  if (o.loop && !o.dur) throw new Error(`sound ${name}: loop needs dur`);
+  SOUNDS.push({ name, t, gain: o.gain ?? 0, dur: o.dur ?? null, fade: o.fade ?? 0, loop: !!o.loop });
+};

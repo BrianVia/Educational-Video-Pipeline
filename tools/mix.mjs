@@ -11,7 +11,7 @@ const sounds = existsSync('out/audio/sounds.json') ? JSON.parse(readFileSync('ou
 const music = existsSync('assets/music/score.mp3');
 for (const s of sounds) if (!existsSync(`assets/sfx/${s.name}.mp3`)) throw new Error(`missing assets/sfx/${s.name}.mp3 (cue at ${s.t}s)`);
 
-const inputs = ['-i', 'out/audio/vo.wav', ...(music ? ['-i', 'assets/music/score.mp3'] : []), ...sounds.flatMap(s => ['-i', `assets/sfx/${s.name}.mp3`])];
+const inputs = ['-i', 'out/audio/vo.wav', ...(music ? ['-i', 'assets/music/score.mp3'] : []), ...sounds.flatMap(s => [...(s.loop ? ['-stream_loop', '-1'] : []), '-i', `assets/sfx/${s.name}.mp3`])];
 const f = ['[0:a]aformat=channel_layouts=stereo,asplit=2[vo][key]'], mixIn = ['[vo]'];
 if (music) {
   f.push(`[1:a]aformat=channel_layouts=stereo,volume=${MUSIC_DB}dB[m]`, '[m][key]sidechaincompress=threshold=0.02:ratio=6:attack=40:release=600[md]');
