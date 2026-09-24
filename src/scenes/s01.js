@@ -86,7 +86,7 @@
   // the wall shadow copies Biscuit, with wolf traits, in sync during the howl and a beat late afterwards
   function shadow(t) {
     const lag = .35 * seg(t, tHowl + 3.2, tHowl + 3.9);
-    const o = { ...act(t - lag), tr: SHADOW, seed: 7, boilKey: 'shadow', noShadow: true, swMul: .28, emote: null, eyes: 'closed', mouthK: undefined };
+    const o = { ...act(t - lag), tr: SHADOW, sil: shadowC, seed: 7, boilKey: 'shadow', noShadow: true, emote: null, eyes: 'closed', mouthK: undefined };
     if (o.mouth === 'howl') o.mouthK = act(t - lag).mouthK;
     if (o.mouth === 'pant') o.mouth = 'closed';
     delete o.sq;
@@ -118,7 +118,7 @@
       const trS = { ...tr, coat: shadowC, dark: shadowC, light: shadowC, iris: shadowC, pat: {} };
       const v = 320, x = 1830 + 7 * u + off - v * (t - packT0);
       if (x + 8 * u < 1010 || x > 2000) continue;
-      canid(x, 540 + 4 * Math.sin(i * 2), u, { tr: trS, seed: 20 + i, boilKey: 'packshadow' + i, noShadow: true, swMul: .3, eyes: 'closed', flip: true, walk: -x / (2.4 * tr.leg * u), gait: 'trot', tail: .15, head: i % 2 ? .1 : 0 });
+      canid(x, 540 + 4 * Math.sin(i * 2), u, { tr: trS, sil: shadowC, seed: 20 + i, boilKey: 'packshadow' + i, noShadow: true, eyes: 'closed', flip: true, walk: -x / (2.4 * tr.leg * u), gait: 'trot', tail: .15, head: i % 2 ? .1 : 0 });
     }
     lampBody();
     const a = act(t);

@@ -127,7 +127,7 @@
   }
   function shadow(t) {
     const lag = .3;
-    const o = { ...act(t - lag), tr: SHADOW, seed: 7, boilKey: 'shadow', noShadow: true, swMul: .28, emote: null, eyes: 'closed' };
+    const o = { ...act(t - lag), tr: SHADOW, sil: H1.shadowC, seed: 7, boilKey: 'shadow', noShadow: true, emote: null, eyes: 'closed' };
     return o;
   }
   function window_(t, lt, dur) {
@@ -139,7 +139,7 @@
       const k = seg(t, tAns, tAns + .5) * (1 - seg(t, tAns + 1.9, tAns + 2.3));
       boilSeed('far hill');
       paint([[812, 516], [852, 470], [892, 516]], { wash: mixCol(PAL.night, PAL.ink, .18), ink: null, curv: .3 });
-      canid(852, 472, 5, { tr: sil(CANIDS.wolf), seed: 5, boilKey: 'farwolf', noShadow: true, swMul: .3, eyes: 'closed', sit: .6, head: k, mouth: k > 0 ? 'howl' : 'closed', mouthK: k, tail: .1, breathe: false });
+      canid(852, 472, 5, { tr: CANIDS.wolf, sil: mixCol(PAL.night, PAL.ink, .45), seed: 5, boilKey: 'farwolf', noShadow: true, eyes: 'closed', sit: .6, head: k, mouth: k > 0 ? 'howl' : 'closed', mouthK: k, tail: .1, breathe: false });
       if (k > 0) glow(852, 450, 80, PAL.cream, .5 * k);
     }
     // the wall shadow: a wolf, sitting, howling with Biscuit, then curling up with Biscuit

@@ -63,6 +63,7 @@ Presets in `CANIDS`: `wolf ember frost biscuit pup husky collie dachshund poodle
 | `emote`, `emoteK`, `emoteAge` | Clawd's set: `! ? !! !? zzz sweat spark heart hearts music dots stars bulb cloud` | placed by the head top; `emote(kind, x, y, s, k, age)` is also exported |
 | `view` | `'side'` (default) or `'front'` | front is a separate drawing (below) |
 | `flip`, `noShadow`, `swMul`, `boilKey` | | `swMul` scales the ink weight (default `clamp(u/16, .5, 2.2)`) |
+| `sil` | hex colour | paint the whole pose as one flat silhouette in that colour: no outlines, eyes, mouth or tongue (wall shadows, distant figures) |
 
 Travel speed while walking in place: the body should move `k · leg · u · cycles-per-second` px/s with
 k = 1.53 (walk), 2.4 (trot), 4.5 (run), 0.8 (sneak), or the paws slide.

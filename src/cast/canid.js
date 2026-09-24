@@ -186,7 +186,16 @@ function _solve(tr, o) {
 // ---------- the rig ----------
 let CANID_N = 0;
 const _scaleTr = (tr, u) => { const t = { ...tr, pat: { ...tr.pat } }; for (const k of ['len', 'chest', 'leg', 'legW', 'neck', 'head', 'snout', 'earL', 'earW', 'tailL']) t[k] = tr[k] * u; return t; };
+// A flat silhouette of any pose (shadows on walls, far-off figures): every filled part in one colour, no outlines, no
+// face. The rig paints through the global paint()/inkLine(), so they are swapped for the length of one call.
+function _silhouette(col, draw) {
+  const P = paint, I = inkLine;
+  paint = (pts, st = {}) => (st.wash || st.fill) ? P(pts, { wash: col, washOp: 255, ink: null, curv: st.curv }) : undefined;
+  inkLine = () => {};
+  try { return draw(); } finally { paint = P; inkLine = I; }
+}
 function canid(x, y, u, o = {}) {
+  if (o.sil) return _silhouette(o.sil, () => canid(x, y, u, { ...o, sil: null, emote: null, noShadow: true }));
   const id = o.boilKey ?? ++CANID_N, rs = part => boilSeed(`canid ${id} ${part}`), tr0 = o.tr || CANIDS.wolf;
   const seed = o.seed || 0, breathe = o.breathe === false ? 0 : 1;
   const tr = _scaleTr({ ...tr0, chest: tr0.chest * (1 + .014 * breathe * Math.sin(T * TAU * .3 + seed * 2.1)) }, u);
