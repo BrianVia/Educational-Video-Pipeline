@@ -62,6 +62,9 @@ What worked, what bit us, and the rule each lesson became. Read this before star
   literal interpolation (`mixTraits`). Its weakness: breeds differ mostly in proportion and colour, so poodle, collie and
   Dane don't read as distinct enough. Next time: stronger breed silhouettes (coat texture, head shapes), or generated
   breed art composited as cut-outs (fal.ai research: `nano-banana-2/edit` with our renders as references).
+- **Decided: no generated realistic video.** A 7-minute episode would cost ~$250–800 in generation (≈1,700 s of video at
+  $0.10–0.47/s on fal, 4 takes per shot), plus days of re-timing and fighting identity drift. Stay painted; if a breed or
+  animal must read as real, use real photos (Wikimedia Commons / Unsplash, with attribution) or a few generated stills.
 - Characters in wide shots need `u ≥ 22`; push the camera for the one being talked about. Pups ≈ 0.95 × parents' `u`.
 - Nothing pops into existence; things that act are on screen first. Turn with `canidTurn()` (side → front → side), never
   a bare flip.
