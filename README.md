@@ -1,6 +1,6 @@
 # Biscuit's Wild Family
 
-A 7½-minute hand-painted educational cartoon for ages 7–10: how wolves became dogs.
+A 7-minute hand-painted educational cartoon for ages 7–10: how wolves became dogs.
 Everything is painted in code (p5.js + p5.brush watercolour and ink) and rendered frame by frame in headless Chrome.
 Narration, sound effects and the score come from ElevenLabs.
 
