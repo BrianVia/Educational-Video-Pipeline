@@ -180,5 +180,5 @@
   sound('page_riffle', R2 - .6, { gain: -10 });
   sound('label_pop', tGen, { gain: -14 });
   sound('label_pop', tIce, { gain: -14 });
-  sound('wolf_howl_far', tWolves + .2, { gain: -18 });
+  sound('wolf_howl_far', tWolves + .2, { gain: -23 });
 })();
