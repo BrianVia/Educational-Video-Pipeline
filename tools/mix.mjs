@@ -1,12 +1,15 @@
 // mix.mjs: the final soundtrack. Narration on top, the score ducked under it, sound effects from the scenes' cues.
-//   node render.mjs --sounds && node tools/mix.mjs
+//   node render.mjs --ep=NN --sounds && node tools/mix.mjs --ep=NN
 // Reads out/audio/vo.wav (tools/timeline.mjs), assets/music/score.mp3 (optional) and out/audio/sounds.json.
 // Writes out/audio/mix.wav: 48 kHz stereo, loudness-normalised to -16 LUFS (tablet/phone friendly), peaks under -1.5 dBTP.
 import { readFileSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import { enterEpisode } from './ep.mjs';
+
+enterEpisode();
 
 const MUSIC_DB = -20;            // score level under no speech; ducks a further ~10 dB while the narrator talks
-const dur = +readFileSync('src/cues.js', 'utf8').match(/"duration":([\d.]+)/)[1];
+const dur = +readFileSync('cues.js', 'utf8').match(/"duration":([\d.]+)/)[1];
 const sounds = existsSync('out/audio/sounds.json') ? JSON.parse(readFileSync('out/audio/sounds.json', 'utf8')) : [];
 const music = existsSync('assets/music/score.mp3');
 for (const s of sounds) if (!existsSync(`assets/sfx/${s.name}.mp3`)) throw new Error(`missing assets/sfx/${s.name}.mp3 (cue at ${s.t}s)`);
@@ -14,7 +17,17 @@ for (const s of sounds) if (!existsSync(`assets/sfx/${s.name}.mp3`)) throw new E
 const inputs = ['-i', 'out/audio/vo.wav', ...(music ? ['-i', 'assets/music/score.mp3'] : []), ...sounds.flatMap(s => [...(s.loop ? ['-stream_loop', '-1'] : []), '-i', `assets/sfx/${s.name}.mp3`])];
 // The narration keys two duckers: the score drops ~10 dB under speech, the effects ~6 dB, so neither covers a word.
 const f = ['[0:a]aformat=channel_layouts=stereo,asplit=3[vo][key][key2]'], stems = [];
-if (music) f.push(`[1:a]aformat=channel_layouts=stereo,volume=${MUSIC_DB}dB[m]`, '[m][key]sidechaincompress=threshold=0.02:ratio=6:attack=40:release=600,asplit=2[md][mstem]');
+if (music) {
+  // The score was composed with one section per scene (assets/music/plan.json). When holds are added later, each section
+  // is time-stretched (pitch kept) to its scene's new length instead of composing a new score.
+  const plan = JSON.parse(readFileSync('assets/music/plan.json', 'utf8')).chunks.map(c => c.duration_ms / 1000);
+  const scenes = Object.values(JSON.parse(readFileSync('cues.js', 'utf8').match(/const CUES = (.*);/)[1]).scenes).map(([a, b]) => b - a);
+  if (plan.length !== scenes.length) throw new Error('assets/music/plan.json and the scenes disagree: re-run tools/music.mjs');
+  let at = 0; const parts = plan.map((d, i) => { const p = `[p${i}]atrim=${at.toFixed(3)}:${(at + d).toFixed(3)},asetpts=PTS-STARTPTS,atempo=${(d / scenes[i]).toFixed(5)}[q${i}]`; at += d; return p; });
+  f.push(`[1:a]asplit=${plan.length}${plan.map((_, i) => `[p${i}]`).join('')}`, ...parts,
+    `${plan.map((_, i) => `[q${i}]`).join('')}concat=n=${plan.length}:v=0:a=1,aformat=channel_layouts=stereo,volume=${MUSIC_DB}dB[m]`,
+    '[m][key]sidechaincompress=threshold=0.02:ratio=6:attack=40:release=600,asplit=2[md][mstem]');
+}
 else f.push('[key]anullsink');
 sounds.forEach((s, i) => {
   const k = i + (music ? 2 : 1), fade = s.fade ? `,afade=t=in:d=${s.fade}` + (s.dur ? `,afade=t=out:st=${s.dur - s.fade}:d=${s.fade}` : '') : '';

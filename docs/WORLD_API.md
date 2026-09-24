@@ -1,7 +1,7 @@
 # World API: environments, props, people, labels
 
 Reference for scene animators. Code: `src/props.js`, `src/cast/people.js`; style frames: `src/world_sheets.js`
-(`node render.mjs --loop=envCamp --sheet=0,2 --cols=2 --w=960 --out=out/check/envCamp.jpg`; loops: envHome, envAlbum,
+(`node render.mjs --ep=01 --loop=envCamp --sheet=0,2 --cols=2 --w=960 --out=out/check/envCamp.jpg`; loops: envHome, envAlbum,
 envIce, envCamp, envFarm, envMeadow, envSled, people, labels, wipe).
 
 General rules

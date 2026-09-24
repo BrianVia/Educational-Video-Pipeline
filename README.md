@@ -1,42 +1,50 @@
-# Biscuit's Wild Family
+# Educational Video Pipeline
 
-A 7-minute hand-painted educational cartoon for ages 7–10: how wolves became dogs.
-Everything is painted in code (p5.js + p5.brush watercolour and ink) and rendered frame by frame in headless Chrome.
-Narration, sound effects and the score come from ElevenLabs.
+Hand-painted educational cartoons for kids, made in code. Every frame is painted with p5.js + p5.brush (watercolour
+and ink) and rendered in headless Chrome on the GPU. Narration, sound effects and music come from ElevenLabs. Each
+action is keyed to a narration word, so the voice, the pauses and the animation stay in sync through any revision.
 
-## What's here
+## Episodes
+
+| # | Episode | Ages | Runtime | Folder |
+|---|---|---|---|---|
+| 01 | Biscuit's Wild Family: How Wolves Became Dogs | 7–10 | ~7:02 | [`episodes/01-wolves-to-dogs`](episodes/01-wolves-to-dogs) |
+
+## Layout
 
 | path | what it is |
 |---|---|
-| `script/episode.txt` | The narration and its pauses. The one source of truth for words and timing. |
-| `docs/research.md` | Fact sheet with sources. Every claim in the script is checked against it. |
-| `docs/STORYBOARD.md` | Teaching brief, visual language, and the shot plan for every scene. |
-| `docs/STYLE.md` | Palette, characters, typography, motion rules. |
-| `docs/SCRIPT_TIMED.md` | The narration with real timings (generated). |
-| `captions/` | English captions, SRT and VTT (generated from the narration's word timings). |
-| `src/` | The engine (`core.js`, `timeline.js`), the cast, the world, and one file per scene in `src/scenes/`. |
-| `tools/` | Narration, timeline, sound effects, score and mix tools. |
-| `assets/` | Recorded narration, sound effects, score, font. |
-| `render.mjs` | Headless renderer: contact sheets, strips, crops, clips, frames, MP4. |
+| `episodes/NN-slug/` | One episode: `episode.txt` (narration + pauses), `episode.json` (title, voice), `scenes/`, `assets/` (voice, effects, score), `captions/`, `docs/` (research, storyboard, style, timed script, production notes), `studio.html`. Renders go to its `out/` (not committed). |
+| `src/` | Shared engine (`core.js`, `timeline.js`), the cast (`cast/canid.js` for every wolf, dog and fox; `cast/people.js`), and the world (`props.js`: environments, album, labels, threads, pointer, wipes). |
+| `tools/` | Narration, timeline, effects, score, mix and delivery tools. Each runs inside an episode (`--ep=NN`). |
+| `render.mjs` | Headless renderer: contact sheets, strips, crops, clips, frames, sound cues. |
+| `docs/` | Shared guides: `LEARNINGS.md` (read first), `ANIMATION_GUIDE.md`, `CANID_API.md`, `WORLD_API.md`. |
+| `.claude/skills/make-episode/` | The step-by-step recipe for making or revising an episode. |
 
-## Make it
+## Make or revise an episode
 
-Needs Node.js, ffmpeg, and Chrome (`npx @puppeteer/browsers install chrome@stable --path ~/.cache/puppeteer-browsers`
-works; `render.mjs` finds it). On Linux the GPU needs the `render` group; the renderer re-runs itself under `sg render`
-if the session doesn't have it yet. Put `ELEVENLABS_API_KEY=...` in `.env` to regenerate audio.
+The full recipe is in [`.claude/skills/make-episode/SKILL.md`](.claude/skills/make-episode/SKILL.md). The commands:
 
 ```bash
 npm install
-node tools/voice.mjs          # record new or changed narration lines
-node tools/timeline.mjs       # cues, narration track, captions, timed script
-node tools/sfx.mjs            # sound effects from assets/sfx/SFX_LIST.md
-node tools/music.mjs          # score, one section per scene
-node render.mjs --sounds && node tools/mix.mjs            # final soundtrack → out/audio/mix.wav
-node render.mjs --frames --workers=6                      # every frame → out/frames (resumable)
-node tools/deliver.mjs [--to=host:path]                  # next version → out/final/vN/ (never overwrites)
+node tools/voice.mjs --ep=01          # record new or changed narration lines (cached)
+node tools/timeline.mjs --ep=01       # cues, narration track, captions, timed script
+node tools/sfx.mjs --ep=01            # effects listed in assets/sfx/SFX_LIST.md
+node tools/music.mjs --ep=01          # score, one section per scene
+node render.mjs --ep=01 --sounds && node tools/mix.mjs --ep=01
+node render.mjs --ep=01 --frames --workers=4
+node tools/deliver.mjs --ep=01 [--to=host:path]   # → out/final/vN/, never overwrites
 ```
 
-Open `studio.html` in Chrome to scrub the episode (`?t=95` jumps to a time).
+Open `episodes/NN-slug/studio.html` in Chrome to scrub an episode (`?t=95` jumps to a time).
+
+## Setup
+
+- Node.js, ffmpeg, and Chrome (`npx @puppeteer/browsers install chrome@stable --path ~/.cache/puppeteer-browsers`;
+  `render.mjs` finds it).
+- Linux GPU: the user needs the `render` group and `libegl1 libegl-mesa0`; the renderer re-runs itself under
+  `sg render` if the session predates the group. Without a GPU, frames take ~13 s instead of ~0.1 s.
+- `ELEVENLABS_API_KEY=...` in `.env` (a paid plan: music needs it, and the free tier can be switched off mid-job).
 
 ## Credits
 

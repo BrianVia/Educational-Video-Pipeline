@@ -1,10 +1,13 @@
 // music.mjs: compose the score with ElevenLabs Music, one section per scene, each exactly as long as its scene.
-//   node tools/music.mjs            (writes assets/music/score.mp3 and assets/music/plan.json)
+//   node tools/music.mjs --ep=NN    (writes assets/music/score.mp3 and assets/music/plan.json)
 // Re-run after the timeline changes so the sections still line up with the scenes.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { eleven } from './eleven.mjs';
+import { enterEpisode } from './ep.mjs';
 
-const CUES = JSON.parse(readFileSync('src/cues.js', 'utf8').match(/const CUES = (.*);/)[1]);
+enterEpisode();
+
+const CUES = JSON.parse(readFileSync('cues.js', 'utf8').match(/const CUES = (.*);/)[1]);
 const ALL = ['instrumental', 'children\'s storybook animation score', 'gentle', 'warm', 'soft dynamics under narration', '84 BPM'];
 const NO = ['vocals', 'singing', 'choir', 'heavy drums', 'electronic', 'distortion', 'loud brass', 'horror'];
 const SECTION = {

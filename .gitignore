@@ -2,4 +2,4 @@ node_modules/
 out/
 .env
 .chrome/
-.claude/
+.claude/worktrees/

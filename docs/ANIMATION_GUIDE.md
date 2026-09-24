@@ -1,7 +1,9 @@
 # Animation guide for scene painters
 
-Read this, then `docs/STYLE.md`, `docs/STORYBOARD.md`, `docs/CANID_API.md`, `docs/WORLD_API.md`, and the timed script
-`docs/SCRIPT_TIMED.md`. Facts live in `docs/research.md`: never show anything that contradicts it.
+Read this, then your episode's `docs/STYLE.md` and `docs/STORYBOARD.md`, the shared `docs/CANID_API.md` and
+`docs/WORLD_API.md`, and the episode's timed script `docs/SCRIPT_TIMED.md`. Facts live in the episode's
+`docs/research.md`: never show anything that contradicts it. Paths below starting with `episodes/NN/` are inside your
+episode folder; `src/`, `docs/`, `tools/` and `render.mjs` are shared at the repo root.
 
 The engine and its animation principles come from ClaudeAnimationBase. Its guide
 (`docs/reference/BASE_ANIMATION_GUIDE.md`) is worth reading for the principles (timing reads, anticipation, arcs,
@@ -23,14 +25,14 @@ Picture the child watching once, on a tablet: where is their eye, and do they un
 
 ## Files and structure
 
-- One file per scene: `src/scenes/s03.js`, wrapped in an IIFE, ending with `shots([...])`. Add its script tag in
-  `studio.html` at `<!-- SCENES -->`, in scene order. Only edit your own scene files. If a shared helper is missing
+- One file per scene: `episodes/NN/scenes/s03.js`, wrapped in an IIFE, ending with `shots([...])`. Add its script tag
+  in the episode's `studio.html` at `<!-- SCENES -->`, in scene order. Only edit your own scene files. If a shared helper is missing
   or broken, write a private one in your file and report it.
 - Shot start times come from cues: `shots([[S('s03')[0], pack], [L('s03e').t0 - .3, pinecone], ...])`. A shot function
   is `fn(t, lt, dur)` and paints the whole frame. Frames render in parallel and out of order: pure functions of `t`,
   no state, no `Math.random()`. Use `hash(i)` for fixed randomness and `boilSeed(key)` before each separate element.
 - Sound effects are declared once at load time with `sound(name, time, { gain, dur, fade })`, next to the shot that
-  motivates them (see `src/timeline.js`). Name them from `assets/sfx/SFX_LIST.md`; if you need a new one, add a line
+  motivates them (see `src/timeline.js`). Name them from the episode's `assets/sfx/SFX_LIST.md`; if you need a new one, add a line
   there (name, one-sentence description, length) and use it. Keep effects sparse: they clarify actions or land a
   joke; they are never attached to every movement.
 
@@ -51,10 +53,10 @@ Picture the child watching once, on a tablet: where is their eye, and do they un
 You can't see motion by reading code. For every shot:
 
 ```bash
-node render.mjs --sheet=<first, middle, last and key-word times> --cols=4 --w=480 --out=out/check/s03_a.jpg
-node render.mjs --strip=<a>:<b> --cols=6 --w=320 --out=out/check/s03_strip.jpg     # every frame of a key motion
-node render.mjs --sheet=<t> --crop=x,y,w,h --w=600 --out=out/check/s03_face.jpg    # details
-node render.mjs --clip=<a>:<b> --out=out/check/s03.mp4                               # with narration, to check sync
+node render.mjs --ep=NN --sheet=<first, middle, last and key-word times> --cols=4 --w=480 --out=out/check/s03_a.jpg
+node render.mjs --ep=NN --strip=<a>:<b> --cols=6 --w=320 --out=out/check/s03_strip.jpg   # every frame of a key motion
+node render.mjs --ep=NN --sheet=<t> --crop=x,y,w,h --w=600 --out=out/check/s03_face.jpg  # details
+node render.mjs --ep=NN --clip=<a>:<b> --out=out/check/s03.mp4                             # with narration, to check sync
 ```
 
 Open every image with the Read tool and look. Check: does each read land on its word; is the focal thing big and
@@ -62,13 +64,20 @@ clear; do feet touch the ground and held things touch mouths; any pops, snaps, t
 than the named labels; anything under the caption band; every seam transitions. Fix and look again. Budget at least
 one sheet per shot, a strip for every key motion and transition, and a crop for every face that carries the story.
 
+## Pointing and holds
+
+- When the narrator names one of several things ("this one", a list of breeds, a trait), point at it with `pointer()`
+  from props.js: land ~0.25 s before the word, one thing at a time, gone before any participation pause.
+- After a line that sets up something to look at, the script has a 1.5–3.5 s hold. Use it: keep the demonstration
+  going (the sled keeps crossing) or hold on the result with gentle life. Don't wipe away early.
+
 ## Seams between scenes
 
 Scene files are owned by different painters, so seams follow one rule. At a boundary time `tb = S('sNN')[0]`:
 - the earlier scene's last shot, for `t > tb - .55`: `flushLetters(); paperWipe(seg(t, tb - .55, tb + .55));`
 - the later scene's first shot, for `t < tb + .55`: `paperWipe(.5 + (t - tb) / 1.1);` (after `camEnd()`, last).
 
-Exceptions (both sides owned by the same painter, or specified here):
+Exceptions in episode 01 (both sides owned by the same painter, or specified here):
 - s02 → s03: s02 ends by pushing the camera into the last album page's photo until it fills the frame. That photo is a
   simple painting of the same night valley (dark blue sky, moon upper right near [1540, 190], pale snowy hills). s03
   opens on the real valley at zoom 1.14 settling to 1.0, so the cut reads as entering the picture. No wipe.
@@ -77,7 +86,7 @@ Exceptions (both sides owned by the same painter, or specified here):
 
 ## Lessons from the test scene (s03)
 
-`src/scenes/s03.js` is the reference scene: read it before writing yours. What the test taught us:
+`episodes/01-wolves-to-dogs/scenes/s03.js` is the reference scene: read it before writing yours. What the test taught us:
 - **Size.** Adult canids need `u` ≥ 22 even in wide shots; push the camera (zoom 1.8–2.2) for the character a line is
   about. A row of adults needs ~14u between centres. Pups: `pupOf(...)` at about 0.95 × the parents' `u`.
 - **Nothing pops into existence.** A thing that is about to act is on screen before it acts (the pinecone hangs on the
@@ -91,6 +100,6 @@ Exceptions (both sides owned by the same painter, or specified here):
 - **Walking speed matches the legs:** `walk: distance / (k * tr.leg * u)` with k from CANID_API.md, so paws don't slide.
 - Frames cost 130–210 ms here. Stay under ~1 s.
 - **Sound:** `sound(...)` calls at the end of the file, not inside shots. Ambience loops with `{ loop: true, dur }`.
-  Existing effects are in `assets/sfx/SFX_LIST.md`. For a new effect, add a line under your scene's heading there
+  Existing effects are in the episode's `assets/sfx/SFX_LIST.md`. For a new effect, add a line under your scene's heading there
   (`name | description | seconds`) and use it; it gets generated after merge. You can't hear anything: don't try to
   build the mix. Render clips without sound.

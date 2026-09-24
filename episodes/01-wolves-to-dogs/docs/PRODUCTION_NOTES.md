@@ -4,7 +4,7 @@
 
 - **Target age:** 7–10 (no age was given; chosen because the topic needs inheritance and selection across
   generations, which this age can follow with concrete demonstrations).
-- **Runtime:** 6:48.4. 1920×1080, 24 fps (9,802 frames), H.264 + AAC 48 kHz stereo, English caption track (mov_text)
+- **Runtime:** 7:02.4 (v4). 1920×1080, 24 fps, H.264 + AAC 48 kHz stereo, English caption track (mov_text)
   inside the MP4, plus separate SRT and VTT files.
 - **Central question:** how did wild wolves turn into dogs like Biscuit?
 - **Learning goals:** see `docs/STORYBOARD.md` (teaching brief).
@@ -19,6 +19,9 @@
 - **v3** (6:48): a rose "this one" arrow names each thing as the narrator points it out: the three wolves in s03, Frost and
   Ember in s04 (gone before the prediction pause), the tame fox's ear, tail and spots in s06, and each breed in s07.
   Same narration and score as v2.
+- **v4** (7:02): about 14 s of holds after lines that set up something to look at (the sled crossing, pups to count,
+  the evolution flipbook, the family tree, the ghost wolf behind the breeds, and six more), from the same recordings;
+  the score's sections are time-stretched 0–10% to the new scene lengths. Spring pups spaced so they can be counted.
 
 ## Pipeline
 

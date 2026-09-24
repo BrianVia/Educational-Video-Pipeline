@@ -1,8 +1,11 @@
 // sfx.mjs: generate the sound effects listed in assets/sfx/SFX_LIST.md with ElevenLabs (new or changed ones only).
-//   node tools/sfx.mjs [--force=name,name]
+//   node tools/sfx.mjs --ep=NN [--force=name,name]
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { eleven } from './eleven.mjs';
+import { enterEpisode } from './ep.mjs';
+
+enterEpisode();
 
 const force = new Set(String(process.argv.find(a => a.startsWith('--force='))?.slice(8) || '').split(',').filter(Boolean));
 const list = readFileSync('assets/sfx/SFX_LIST.md', 'utf8').split('\n').map(l => l.split('|').map(s => s.trim())).filter(p => p.length === 3 && /^[a-z0-9_]+$/.test(p[0]));

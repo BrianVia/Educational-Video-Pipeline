@@ -1,7 +1,8 @@
 // eleven.mjs: a tiny ElevenLabs client (key from .env), with retries on rate limits and server errors.
 import { readFileSync } from 'node:fs';
+import { ROOT } from './ep.mjs';
 
-const KEY = process.env.ELEVENLABS_API_KEY || readFileSync('.env', 'utf8').match(/^ELEVENLABS_API_KEY=(.+)$/m)?.[1];
+const KEY = process.env.ELEVENLABS_API_KEY || readFileSync(ROOT + '.env', 'utf8').match(/^ELEVENLABS_API_KEY=(.+)$/m)?.[1];
 if (!KEY) throw new Error('ELEVENLABS_API_KEY missing (.env)');
 
 export async function eleven(path, body, what) {

@@ -1,0 +1,11 @@
+{
+  "title": "Biscuit's Wild Family: How Wolves Became Dogs",
+  "slug": "biscuits-wild-family",
+  "ages": "7-10",
+  "voice": {
+    "name": "Jessica Anne Bogart (Voice Library)",
+    "id": "lxYfHSkYm1EzQzGhdbfc",
+    "model": "eleven_v3",
+    "settings": { "stability": 0.5, "similarity_boost": 0.75 }
+  }
+}

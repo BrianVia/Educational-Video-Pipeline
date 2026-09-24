@@ -113,17 +113,17 @@
   }
 
   // Spring: Ember with four pups, Frost with two. A camp child holds out a hand to one of Ember's pups.
-  const EPUPS = [0, 1, 2, 3].map(i => ({ tr: vary(pupOf(CANIDS.ember), 60 + i, .08), x: [760, 900, 1040, 1180][i], seed: 40 + i }));
-  const FPUPS = [0, 1].map(i => ({ tr: vary(pupOf(CANIDS.frost), 70 + i, .08), x: [1400, 1480][i], seed: 44 + i }));
+  const EPUPS = [0, 1, 2, 3].map(i => ({ tr: vary(pupOf(CANIDS.ember), 60 + i, .08), x: [800, 1000, 1200, 1400][i], seed: 40 + i }));   // spaced so the pups can be counted
+  const FPUPS = [0, 1].map(i => ({ tr: vary(pupOf(CANIDS.frost), 70 + i, .08), x: [1600, 1770][i], seed: 44 + i }));
   function spring(t, lt, dur) {
     const tRaise = word('s04i', 'raise'), tMaybe = L('s04j').t0, tRaised = word('s04j', 'raised'), tWolfP = word('s04j', 'wolf'), tToo = word('s04j', 'too'), t14 = word('s04j', 'fourteen');
-    const cam = kf(t, [[tMaybe - .7, [1000, 760, 1.1]], [tRaised + .3, [560, 850, 1.65]]]);
+    const cam = kf(t, [[tMaybe - .7, [1010, 760, 1.0]], [tRaised + .3, [560, 850, 1.65]]]);
     camBegin(cam[0] + 5 * Math.sin(t * .2), cam[1], cam[2]);
     meadowDay(t, { flowers: 16, clouds: 3 });
-    const PU = 22, GY = 968, watch = seg(t, tMaybe, tMaybe + .5);
+    const PU = 20, GY = 968, watch = seg(t, tMaybe, tMaybe + .5);
     // Ember lies in the grass, calm, and watches the child come; Frost sits apart with his two
     const E = canid(560, 960, U, { tr: CANIDS.ember, lie: 1, seed: 4, boilKey: 'spring ember', head: .1 + .25 * watch, look: [.5, .2 - .3 * watch], eyes: t > tToo ? 'happy' : 'open', tail: .1, wag: .3 * seg(t, tToo, tToo + .4) });
-    canid(1700, 960, U, { tr: CANIDS.frost, sit: 1, flip: true, seed: 3, boilKey: 'spring frost', head: .1 * Math.sin(t * .7), look: [.5, .2], tail: .1, perk: .3 });
+    canid(1885, 960, U, { tr: CANIDS.frost, sit: 1, flip: true, seed: 3, boilKey: 'spring frost', head: .1 * Math.sin(t * .7), look: [.5, .2], tail: .1, perk: .3 });
     for (const [i, p] of FPUPS.entries()) canid(p.x, GY, PU, { tr: p.tr, seed: p.seed, boilKey: 'spring fpup' + i, flip: true, ...(i ? { lie: 1, eyes: 'sleepy', head: .1 } : { sit: 1, head: .2 * Math.sin(t * 1.1), eyes: 'open', wag: .3 }), tail: .3 });
     // the child walks in from the camp, crouches and offers a hand; one pup comes to sniff it
     const walkIn = seg(t, tMaybe - .7, tMaybe + .75), cx = lerp(-170, 230, ease(walkIn)), crouch = ease(seg(t, tRaised, tRaised + .5));

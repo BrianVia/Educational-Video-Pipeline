@@ -55,13 +55,13 @@
 [s03h] Wolves pass traits down to their pups. That's called inheriting.
 (0.6)
 [s03i] Each pup gets a mix from its mom and dad, so every pup is a little different.
-(0.8)
+(2.0)
 [s03j] But not everything gets passed down.
 (0.6)
 [s03k] Biscuit learned to sit for cheese. But Biscuit's puppies won't be born knowing how. They'll have to learn it too.
 (0.6)
 [s03l] Things you learn don't get passed down. Things you're born with can be. And being calm or nervous is partly something an animal is born with.
-(0.8)
+(1.5)
 
 == s04 The camp
 (1.5)
@@ -82,9 +82,9 @@
 [s04h] Being careful isn't bad. It keeps wild wolves safe. But near people, being calm paid off.
 (0.8)
 [s04i] A well-fed wolf is more likely to make it through the winter, and raise pups.
-(0.8)
+(2.5)
 [s04j] Maybe some people raised wolf pups, too. It all began more than fourteen thousand years ago, maybe much earlier, and scientists are still working out exactly how.
-(0.8)
+(2.0)
 
 == s05 Generation after generation
 (0.8)
@@ -107,9 +107,9 @@
 [s05i] {delighted} Now that's a difference!
 (0.4)
 [s05j] That's evolution: small changes, adding up over many, many generations.
-(0.8)
+(2.5)
 [s05k] Meanwhile, wolves that stayed away from people kept living wild. So today's wolves aren't Biscuit's great-great-grandparents. They're more like distant cousins.
-(0.8)
+(2.0)
 
 == s06 The fox experiment
 (0.8)
@@ -122,18 +122,18 @@
 [s06d] {curious} What do you think the foxes were like after many generations?
 (4.5 s06q)
 [s06e] {delighted} Within a few generations, some foxes wagged their tails at people. Later, about half acted a lot like dogs, whimpering for attention and asking to be petted.
-(0.8)
+(1.5)
 [s06f] And a few had floppy ears, curly tails, or spotty coats, even though the scientists only chose for calmness.
 (0.6)
 [s06g] Scientists are still studying why. But choosing calm foxes really did change the whole group.
-(0.8)
+(2.0)
 
 == s07 People start choosing
 (0.8)
 [s07a] Back to dogs. Once dogs lived with people, people started choosing, too.
 (0.6)
 [s07b] More than nine thousand years ago, dogs were already pulling sleds across the snow.
-(0.8)
+(3.5)
 [s07c] Later, people chose dogs to herd, to hunt, and to guard, and picked which ones would have puppies.
 (0.4)
 [s07d] That's called selective breeding.
@@ -143,7 +143,7 @@
 [s07f] Tiny ones. Giant ones. Curly, fluffy, stretchy, and speedy.
 (0.8)
 [s07g] But they're all one kind of animal: dogs. And every one of them comes from wolves.
-(0.8)
+(2.5)
 
 == s08 Home again
 (0.8)

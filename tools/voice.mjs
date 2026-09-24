@@ -1,17 +1,16 @@
 // voice.mjs: record every narration line with ElevenLabs, with character timings.
-//   node tools/voice.mjs            record new or changed lines (cached by voice + model + settings + text)
-//   node tools/voice.mjs --force=s01a,s03b   re-record these lines (a new take)
+//   node tools/voice.mjs --ep=NN            record new or changed lines (cached by voice + model + settings + text)
+//   node tools/voice.mjs --ep=NN --force=s01a,s03b   re-record these lines (a new take)
+// The narrator is set per episode in episode.json ("voice": { id, model, settings }).
 // Writes assets/vo/<id>.mp3 and assets/vo/<id>.json ({ key, text, alignment }).
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { parseScript, forModel } from './script.mjs';
 import { eleven } from './eleven.mjs';
+import { enterEpisode, episode } from './ep.mjs';
 
-export const VOICE = {
-  id: 'lxYfHSkYm1EzQzGhdbfc', // Jessica Anne Bogart (Voice Library): a credited voice actor's clone, conversational
-  model: 'eleven_v3',
-  settings: { stability: 0.5, similarity_boost: 0.75 },   // v3 stability: 0 creative, .5 natural, 1 robust
-};
+enterEpisode();
+const { name, ...VOICE } = episode().voice;   // v3 stability: 0 creative, .5 natural, 1 robust
 
 const args = Object.fromEntries(process.argv.slice(2).map(a => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
 const force = new Set(String(args.force || '').split(',').filter(Boolean));

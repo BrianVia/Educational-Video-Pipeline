@@ -1,4 +1,4 @@
-// script.mjs: parse script/episode.txt, the one source of truth for narration and timing.
+// script.mjs: parse an episode's episode.txt, the one source of truth for narration and timing.
 //
 //   == s01 Title of scene            starts a scene
 //   [s01a] Words the narrator says.  a narration line (id in brackets); {direction} tags are voice direction, not spoken
@@ -7,7 +7,7 @@
 //   # comment                        ignored
 import { readFileSync } from 'node:fs';
 
-export function parseScript(path = 'script/episode.txt') {
+export function parseScript(path = 'episode.txt') {
   const scenes = [];
   for (const [n, raw] of readFileSync(path, 'utf8').split('\n').entries()) {
     const s = raw.trim();
