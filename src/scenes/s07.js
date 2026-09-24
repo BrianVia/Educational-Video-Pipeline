@@ -19,7 +19,7 @@
   // a greyhound type built from traits: long legs, deep chest, long snout, thin tail
   const greyhound = { ...CANIDS.wolf, len: 7.2, chest: 4, leg: 4.6, legW: .6, neck: 2.9, head: 2.4, skull: .15, snout: 2.2, snoutW: .38, earL: 1.1, earW: .7, earFlop: .45, earFlop2: .45,
     tailL: 5, tailBush: .25, tailCurl: 0, shag: .05, eye: .11, eyeRound: .6, iris: '#3B2A22', coat: '#B9B0A8', dark: '#7C736C', light: '#EEE8E0', pat: { blaze: .4 } };
-  const GHOST = { ...CANIDS.wolf, coat: '#E3E9EF', dark: '#CDD7E1', light: '#F6F8FA', iris: '#DCE4EC', pat: {} };
+  const GHOST = { ...CANIDS.wolf, coat: mixCol(PAL.sky, PAL.cream, .45), dark: mixCol(PAL.sky, PAL.cream, .3), light: mixCol(PAL.sky, PAL.cream, .7), iris: mixCol(PAL.sky, PAL.cream, .6), pat: {} };   // sky-pale, so it reads as a memory behind the dogs
   const dogA = early(1), dogB = early(2), PUPS = [0, 1, 2].map(j => vary(pupOf(dogB), 30 + j, .07));
 
   // ---- s07a: the camp. Two people and their dogs come home to the fire. ----
@@ -130,7 +130,7 @@
       // the ghost of the ancestor rises behind them all
       const k = ghostK;
       push(); translate(960, 912); scale(1, k); translate(-960, -912);
-      canid(960, 912, 64, { tr: GHOST, seed: 99, boilKey: 'ghost', noShadow: true, swMul: .55, eyes: 'closed', tail: .15, head: .12, breathe: false });
+      canid(960, 912, 64, { tr: GHOST, seed: 99, boilKey: 'ghost', noShadow: true, swMul: .22, eyes: 'closed', tail: .15, head: .12, breathe: false });
       pop();
     }
 
