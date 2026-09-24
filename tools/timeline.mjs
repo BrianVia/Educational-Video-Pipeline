@@ -14,8 +14,10 @@ const r3 = x => Math.round(x * 1000) / 1000;
 
 // Words with their times, rebuilt from the per-character alignment (punctuation stays attached for captions).
 function wordsOf(al) {
-  const out = []; let cur = null;
+  const out = []; let cur = null, tag = 0;
   al.characters.forEach((c, i) => {
+    if (c === '[') tag++;
+    if (tag) { if (c === ']') tag--; cur = null; return; }   // eleven_v3 audio tags are direction, not words
     if (/\s/.test(c)) { cur = null; return; }
     if (!cur) out.push(cur = { w: '', t0: al.character_start_times_seconds[i] });
     cur.w += c; cur.t1 = al.character_end_times_seconds[i];

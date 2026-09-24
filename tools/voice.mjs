@@ -8,9 +8,9 @@ import { parseScript, forModel } from './script.mjs';
 import { eleven } from './eleven.mjs';
 
 export const VOICE = {
-  id: 'hpp4J3VqNfWAUOO0d1Us', // Bella: warm, bright, American, educational
-  model: 'eleven_multilingual_v2',
-  settings: { stability: 0.5, similarity_boost: 0.75, style: 0.25, use_speaker_boost: true, speed: 0.92 },
+  id: 'lxYfHSkYm1EzQzGhdbfc', // Jessica Anne Bogart (Voice Library): a credited voice actor's clone, conversational
+  model: 'eleven_v3',
+  settings: { stability: 0.5, similarity_boost: 0.75 },   // v3 stability: 0 creative, .5 natural, 1 robust
 };
 
 const args = Object.fromEntries(process.argv.slice(2).map(a => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));

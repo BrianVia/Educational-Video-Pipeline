@@ -14,7 +14,7 @@
 (1.4)
 [s01e] Wolves are big, wild, and careful around people.
 (0.7)
-[s01f] Biscuit is... not.
+[s01f] {amused} Biscuit is... not.
 (1.4)
 [s01g] So how did wild wolves turn into dogs like Biscuit?
 (2.6 s01title)
@@ -75,9 +75,9 @@
 (0.8)
 [s04e] Ember creeps a little closer.
 (0.8)
-[s04f] Which wolf do you think will get more to eat? Frost, or Ember?
+[s04f] {curious} Which wolf do you think will get more to eat? Frost, or Ember?
 (4.5 s04q)
-[s04g] Ember! Calmer wolves could get closer, so they found more food.
+[s04g] {excited} Ember! Calmer wolves could get closer, so they found more food.
 (0.8)
 [s04h] Being careful isn't bad. It keeps wild wolves safe. But near people, being calm paid off.
 (0.8)
@@ -100,11 +100,11 @@
 (0.8)
 [s05f] Here are two pages, one generation apart. Can you spot a difference?
 (4.0 s05q1)
-[s05g] Pretty hard! They're almost the same.
+[s05g] {amused} Pretty hard! They're almost the same.
 (0.6)
 [s05h] Now compare the first page with a page thousands of generations later.
 (3.0 s05q2)
-[s05i] Now that's a difference!
+[s05i] {delighted} Now that's a difference!
 (0.4)
 [s05j] That's evolution: small changes, adding up over many, many generations.
 (0.8)
@@ -119,9 +119,9 @@
 (0.6)
 [s06c] So in every generation, the scientists let only the calmest, friendliest foxes become parents.
 (0.8)
-[s06d] What do you think the foxes were like after many generations?
+[s06d] {curious} What do you think the foxes were like after many generations?
 (4.5 s06q)
-[s06e] Within a few generations, some foxes wagged their tails at people. Later, about half acted a lot like dogs, whimpering for attention and asking to be petted.
+[s06e] {delighted} Within a few generations, some foxes wagged their tails at people. Later, about half acted a lot like dogs, whimpering for attention and asking to be petted.
 (0.8)
 [s06f] And a few had floppy ears, curly tails, or spotty coats, even though the scientists only chose for calmness.
 (0.6)
@@ -155,7 +155,7 @@
 (0.6)
 [s08d] Over thousands of generations, small changes added up. Then people started choosing, and dogs came in every shape and size.
 (0.8)
-[s08e] So Biscuit is part of a very old family story.
+[s08e] {warmly} So Biscuit is part of a very old family story.
 (3.5 s08howl)
-[s08f] And so is every dog you'll ever meet.
+[s08f] {softly} And so is every dog you'll ever meet.
 (3.5 s08end)
