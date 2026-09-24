@@ -33,7 +33,7 @@ node tools/sfx.mjs            # sound effects from assets/sfx/SFX_LIST.md
 node tools/music.mjs          # score, one section per scene
 node render.mjs --sounds && node tools/mix.mjs            # final soundtrack → out/audio/mix.wav
 node render.mjs --frames --workers=6                      # every frame → out/frames (resumable)
-node render.mjs --encode --out=out/biscuits-wild-family.mp4
+node tools/deliver.mjs [--to=host:path]                  # next version → out/final/vN/ (never overwrites)
 ```
 
 Open `studio.html` in Chrome to scrub the episode (`?t=95` jumps to a time).
