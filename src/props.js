@@ -4,7 +4,7 @@
 // ---------- private helpers ----------
 const _bleed = (col, op = 255) => paint(rectPts(-260, -200, W + 520, H + 400), { wash: col, washOp: op, ink: null });
 const _pick = (arr, k) => arr[Math.floor(hash(k) * arr.length) % arr.length];
-const _rot = (x, y, a) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
+const _prot = (x, y, a) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
 // Fixed twinkling stars: positions from hash (never move), each on its own clock and boil seed.
 function _stars(t, o = {}) {
   const n = o.n ?? 60, x0 = o.x0 ?? -200, x1 = o.x1 ?? W + 200, y0 = o.y0 ?? -150, y1 = o.y1 ?? H * .55, key = o.key ?? 'st', sz = o.size ?? 1;
@@ -551,7 +551,7 @@ function album(t, o = {}) {
   if (o.pages !== false) { albumPage(...g.L, { photo: o.L, blank: o.blankL }); albumPage(...g.R, { photo: o.R, blank: o.blankR }); }
   pop();
   for (const [cap, r] of [[o.capL, g.L], [o.capR, g.R]]) if (cap) {
-    const [px, py, pw, ph] = _photoRect(...r), [dx, dy] = _rot(px + pw / 2 - g.cx, py + ph + g.h * .07 - g.cy, g.rot);
+    const [px, py, pw, ph] = _photoRect(...r), [dx, dy] = _prot(px + pw / 2 - g.cx, py + ph + g.h * .07 - g.cy, g.rot);
     letter(cap, g.cx + dx, g.cy + dy, g.w * .075, PAL.ink, { rot: g.rot, ink: false, alpha: .85 });
   }
   return g;
@@ -624,9 +624,9 @@ function label(txt, x, y, o = {}) {
   paint(_tornPts(-cw / 2 + 9, -ch / 2 + 13, cw, ch, txt), { wash: PAL.ink, washOp: 70 * cardA, ink: null });
   paint(_tornPts(-cw / 2, -ch / 2, cw, ch, txt), { wash: o.card ?? PAL.cream, washOp: 255 * cardA, ink: PAL.ink, sw: 1.15 });
   pop();
-  const ty = sub ? -subSize * .5 : 0, [dx, dy] = _rot(0, ty * sc * foldY, rot);
+  const ty = sub ? -subSize * .5 : 0, [dx, dy] = _prot(0, ty * sc * foldY, rot);
   letter(txt, x + dx, y + dy, size * sc, o.col ?? PAL.ink, { rot, alpha: txtA, ink: false });
-  if (sub) { const [sx, sy] = _rot(0, (size * .48) * sc * foldY, rot); letter(sub, x + sx, y + sy, subSize * sc, o.col ?? PAL.ink, { rot, alpha: txtA, ink: false }); }
+  if (sub) { const [sx, sy] = _prot(0, (size * .48) * sc * foldY, rot); letter(sub, x + sx, y + sy, subSize * sc, o.col ?? PAL.ink, { rot, alpha: txtA, ink: false }); }
 }
 // The inheritance thread: a soft painted teal line drawing on from p0 (parent) to p1 (pup) as k goes 0→1, knots at both ends.
 // o: sag (bulge, fraction of length, signed), wave, sw, key.
