@@ -10,6 +10,16 @@
 - **Learning goals:** see `docs/STORYBOARD.md` (teaching brief).
 - **Facts and sources:** `docs/research.md` (46 sources opened and cited; verdicts per claim).
 
+## Versions
+
+- **v1** (7:14): first full cut, stock voice "Bella" on eleven_multilingual_v2. Not kept as a file; rebuildable from
+  commit `3c5e4c1`.
+- **v2** (6:48): narrator changed to Jessica Anne Bogart on eleven_v3, score re-composed for the new timing, wall shadows
+  in s01/s08 redrawn as true silhouettes.
+- **v3** (6:48): a rose "this one" arrow names each thing as the narrator points it out: the three wolves in s03, Frost and
+  Ember in s04 (gone before the prediction pause), the tame fox's ear, tail and spots in s06, and each breed in s07.
+  Same narration and score as v2.
+
 ## Pipeline
 
 1. Research brief → `docs/research.md`. Script checked against it (corrections: "more than 14,000 years ago" not
