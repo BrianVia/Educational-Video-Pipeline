@@ -4,7 +4,7 @@
 
 - **Target age:** 7–10 (no age was given; chosen because the topic needs inheritance and selection across
   generations, which this age can follow with concrete demonstrations).
-- **Runtime:** 7:13.9. 1920×1080, 24 fps (10,413 frames), H.264 + AAC 48 kHz stereo, English caption track (mov_text)
+- **Runtime:** 6:48.4. 1920×1080, 24 fps (9,802 frames), H.264 + AAC 48 kHz stereo, English caption track (mov_text)
   inside the MP4, plus separate SRT and VTT files.
 - **Central question:** how did wild wolves turn into dogs like Biscuit?
 - **Learning goals:** see `docs/STORYBOARD.md` (teaching brief).
@@ -15,8 +15,8 @@
 1. Research brief → `docs/research.md`. Script checked against it (corrections: "more than 14,000 years ago" not
    "15,000"; ancestral wolves "not found yet", not "extinct"; how it began framed as "many scientists think", with pup
    adoption as a possibility; fox founders came from fur farms; floppy ears etc. in "a few" foxes, cause still studied).
-2. Script (`script/episode.txt`) → ElevenLabs narration with character timings (voice "Bella", eleven_multilingual_v2,
-   speed 0.92) → `tools/timeline.mjs` builds cues, captions, the timed script and the narration track.
+2. Script (`script/episode.txt`) → ElevenLabs narration with character timings (Voice Library voice "Jessica Anne
+   Bogart", a credited voice actor's clone, on eleven_v3 with a few audio tags such as {curious} and {excited}) → `tools/timeline.mjs` builds cues, captions, the timed script and the narration track.
 3. Art: p5.brush watercolour and ink, painted in code and rendered headless on the GPU (Radeon 8060S via ANGLE/EGL).
    One parametric canine rig for every wolf, dog, pup and fox, so wolf-to-dog change is a change of traits.
 4. Scenes key every action to narration word times, so re-recorded lines re-sync automatically.
@@ -38,6 +38,10 @@
   reviewing its own frames; every scene was then reviewed again after merging.
 - Effects and score are both ducked under the narration (sidechain compression), after a measurement showed a few
   effects within 2–5 dB of speech.
+- After review, the narrator was changed from the stock voice "Bella" (too recognisable from other apps) to a Voice
+  Library voice on eleven_v3; five candidates were sampled and checked by speech-to-text first. The score was
+  re-composed for the new scene lengths, and the wall shadows in s01/s08 became true silhouettes (`canid({ sil })`)
+  because the first version drew them as grey wolves with faces.
 
 ## Verification
 
@@ -49,15 +53,17 @@
   campfire (s05), an opaque "ghost wolf" painted over the dogs (s07), a runtime error in s06 found by rendering sample frames after merging.
 
 **Checked by automated analysis:**
-- Narration: ElevenLabs speech-to-text of the narration track matched the script word for word (846/846 words);
-  speech-to-text of the final MP4's audio matched 841 of 842 words, and word times sit within 0.1 s of the animation
-  cues (median +0.02 s, worst 0.15 s), so actions keyed to words are in sync.
-- Mix: integrated loudness −16.4 LUFS, true peak limited to −1.5 dBTP. Per line, speech sits ≥13 dB above the score
-  and ≥12.8 dB above the effects (both are ducked under speech); in 0.2 s windows, 97% of loud speech has the score
-  ≥12 dB below it.
+- Narration: speech-to-text of the narration track matched the script (the only difference is "1959" heard as
+  "nineteen fifty-nine"); speech-to-text of the final MP4's audio matched 836 of 842 words. Heard words land a median
+  0.11 s after their animation cues (95% within 0.3 s). eleven_v3's word timings drift around pauses inside a line (worst:
+  "And" in s05c, 1.1 s; "People" in s04a, 0.7 s early), while the words scenes key to (e.g. each "next" in s05c) are
+  within 0.05 s.
+- Mix: integrated loudness −16.1 LUFS, true peak limited to −1.5 dBTP. Score and effects are ducked under speech; in
+  0.2 s windows, 98% of loud speech has the score ≥12 dB and the effects ≥8 dB below it. The re-composed score was
+  checked for vocals by speech-to-text (none).
 - Captions: 105 cues, no overlaps, ≤2 lines of ≤42 characters, each ≥1 s, reading speed ≤18.2 characters/s (they
   follow the narrator's pace). Built from the recorded word timings, so they match what is said.
-- Render: all 10,413 frames rendered with no page errors; the MP4 has 10,413 frames at 24 fps; audio and video
+- Render: all 9,802 frames rendered with no page errors; the MP4 has 9,802 frames at 24 fps; audio and video
   durations agree to 0.02 s.
 
 **Not checked:** nobody has listened to the audio or watched the film in real time. Claude cannot hear, so the
@@ -70,7 +76,7 @@ found) but not for musical quality. Motion was judged from frame sequences, not 
 - Engine adapted from ClaudeAnimationBase by John Heibel (MIT), from PDoomVideo.
 - p5.js (LGPL-2.1) and p5.brush (MIT) are loaded from node_modules at render time.
 - Font: Baloo 2 by Ek Type (SIL OFL 1.1).
-- Narration (voice "Bella", eleven_multilingual_v2), 25 sound effects (`assets/sfx/SFX_LIST.md`) and the score
+- Narration (Voice Library voice "Jessica Anne Bogart", eleven_v3), 25 sound effects (`assets/sfx/SFX_LIST.md`) and the score
   (music_v2, `assets/music/plan.json`): generated with ElevenLabs under the account owner's Creator plan.
 - Research sources: 46 opened sources listed in `docs/research.md` (primary papers in Nature, Science, PNAS, Current
   Biology and others; the Natural History Museum, International Wolf Center, AKC, UC Berkeley Understanding Evolution).
@@ -87,4 +93,8 @@ found) but not for musical quality. Motion was judged from frame sequences, not 
 - The s08 riffle runs from a wolf to Biscuit through `mixTraits`; it is Biscuit's own family album, so it shows one line
   of ancestors. The family tree in s05 carries the "cousins, not a straight line" idea.
 - The MP4 is a high-quality master (about 600 MB at ~11 Mb/s). Re-encode at a higher CRF for smaller files.
+- eleven_v3's word timings are less exact around pauses than v2's (see Verification). If a moment feels early, the
+  fix is to take cue times from speech-to-text of the recorded lines instead of the voice's own alignment.
+- Breeds differ mostly in proportion and colour; some (poodle, collie) don't read as distinct enough yet. Fal image
+  models could paint breed portraits from our renders as references (see the research summary in the session).
 - Notion task tracking was unavailable in this session (no Notion tools), so the work is not logged on the board.
