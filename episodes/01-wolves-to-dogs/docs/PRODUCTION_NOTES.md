@@ -23,6 +23,8 @@
   the evolution flipbook, the family tree, the ghost wolf behind the breeds, and six more), from the same recordings;
   the score's sections are time-stretched 0–10% to the new scene lengths. Spring pups spaced so they can be counted.
 
+**v4 is the approved final** (approved 2026-10-01). Git tag `ep01-v4` marks the source that renders it.
+
 ## Pipeline
 
 1. Research brief → `docs/research.md`. Script checked against it (corrections: "more than 14,000 years ago" not

@@ -8,7 +8,7 @@ action is keyed to a narration word, so the voice, the pauses and the animation 
 
 | # | Episode | Ages | Runtime | Folder |
 |---|---|---|---|---|
-| 01 | Biscuit's Wild Family: How Wolves Became Dogs | 7–10 | ~7:02 | [`episodes/01-wolves-to-dogs`](episodes/01-wolves-to-dogs) |
+| 01 | Biscuit's Wild Family: How Wolves Became Dogs | 7–10 | 7:02 (final: v4) | [`episodes/01-wolves-to-dogs`](episodes/01-wolves-to-dogs) |
 
 ## Layout
 
