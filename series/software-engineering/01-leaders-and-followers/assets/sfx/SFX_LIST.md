@@ -14,3 +14,24 @@ keyboard | a few soft keystrokes on a laptop keyboard | 1.5
 duck_squeak | a single soft, small rubber duck squeak, cute and quiet | 0.5
 page_turn | a single notebook page turning, close and crisp | 1
 crack | a short dry crack like a pencil line snapping, for a network link breaking, not violent | 0.8
+
+## s01
+
+
+## s02
+
+
+## s03
+
+
+## s04
+
+
+## s05
+
+
+## s06
+
+
+## s07
+
