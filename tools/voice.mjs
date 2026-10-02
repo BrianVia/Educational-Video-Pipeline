@@ -24,7 +24,7 @@ async function record(l, i) {
   const take = force.has(l.id) ? (old?.take || 0) + 1 : old?.take || 0, key = keyOf(l, take);
   if (old?.key === key && existsSync(f + '.mp3')) return false;
   const body = { text: forModel(l.text, VOICE.model), model_id: VOICE.model, voice_settings: VOICE.settings, seed: 1000 + take };
-  if (VOICE.model !== 'eleven_v3') Object.assign(body, { previous_text: lines[i - 1] && forModel(lines[i - 1].text, VOICE.model), next_text: lines[i + 1] && forModel(lines[i + 1].text, VOICE.model) });
+  if (/^eleven_(multilingual|turbo|flash)/.test(VOICE.model)) Object.assign(body, { previous_text: lines[i - 1] && forModel(lines[i - 1].text, VOICE.model), next_text: lines[i + 1] && forModel(lines[i + 1].text, VOICE.model) });
   const r = await eleven(`/v1/text-to-speech/${VOICE.id}/with-timestamps?output_format=mp3_44100_128`, body, l.id), d = await r.json();
   writeFileSync(f + '.mp3', Buffer.from(d.audio_base64, 'base64'));
   writeFileSync(f + '.json', JSON.stringify({ key, take, text: l.text, alignment: d.alignment }));

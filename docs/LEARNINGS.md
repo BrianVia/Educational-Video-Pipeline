@@ -24,6 +24,8 @@ What worked, what bit us, and the rule each lesson became. Read this before star
   Jessica Anne Bogart (`lxYfHSkYm1EzQzGhdbfc`) on `eleven_v3`.
 - **`eleven_v3` sounds most human** and takes audio tags (`{curious}`, `{excited}` in our script format, sent as
   `[curious]`). Tags are stripped from word timings and captions. v3 has no request stitching and no speed setting.
+- **Use `eleven_v4` (Oct 2026).** Same voices, takes the same audio tags, and its word timings are ~3× tighter than v3's
+  (median 0.04 s vs 0.12 s off the heard audio, worst 0.6 s vs 1.1 s). The software-engineering series uses it.
 - **v3's word timings drift around pauses inside a line** (median +0.1 s, worst 1.1 s on a word after a mid-line
   pause). Key actions to words that are not right after an internal pause, or switch cue times to speech-to-text
   timings if it matters.

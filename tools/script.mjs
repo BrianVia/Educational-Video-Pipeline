@@ -23,4 +23,4 @@ export function parseScript(path = 'episode.txt') {
 
 // What the narrator says: direction tags removed (they become audio tags only for eleven_v3).
 export const spoken = text => text.replace(/\{[^}]*\}\s*/g, '').replace(/\s+/g, ' ').trim();
-export const forModel = (text, model) => model === 'eleven_v3' ? text.replace(/\{([^}]*)\}/g, '[$1]') : spoken(text);
+export const forModel = (text, model) => /^eleven_v[34]/.test(model) ? text.replace(/\{([^}]*)\}/g, '[$1]') : spoken(text);   // v3/v4 take audio tags
