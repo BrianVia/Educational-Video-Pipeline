@@ -38,13 +38,15 @@
   function stack(x, X, t, o = {}) {
     const struck = X === 'A' ? tRow : ST[7][X][1];
     let i = 0, strike = null;
-    for (const e of E) {
-      if (e.n === 7) continue;
-      const tl = landT(e.n, X); if (t < tl) continue;
+    const shown = E.filter(e => e.n !== 7 && t >= landT(e.n, X));
+    for (const e of shown) {
+      const tl = landT(e.n, X);
       const cx = x - 45 + i * FAN[0], y = STK + i++ * FAN[1], k = seg(t, tl, tl + .35), fresh = e.n >= 4 ? 1 - seg(t, tl + .7, tl + 1.6) : 0;
       const sk = e.n === 6 ? seg(t, struck, struck + .55) : 0;
       const col = sk > 0 ? mixCol(PAL.flame, PAL.cream, 1 - sk) : fresh > 0 ? mixCol(PAL.cream, PAL.rose, fresh) : null;
-      dataCard(cx, y, `${e.n} · ${e.txt}`, { k, col, size: 26, rot: (hash(e.n * 7 + x) - .5) * .04, alpha: o.alpha, key: 'stk' + X + e.n });
+      // only the top card is written on; the ones beneath show as card edges (same width, so the fan stays even)
+      const txt = `${e.n} · ${e.txt}`, top = e === shown[shown.length - 1];
+      dataCard(cx, y, top ? txt : ' '.repeat(txt.length), { k, col, size: 26, rot: (hash(e.n * 7 + x) - .5) * .04, alpha: o.alpha, key: 'stk' + X + e.n });
       if (sk > 0) strike = [cx, y, sk];
     }
     return { top: [x - 45 + (i - 1) * FAN[0], STK + (i - 1) * FAN[1]], strike };   // centre of the top card; a strike in progress
