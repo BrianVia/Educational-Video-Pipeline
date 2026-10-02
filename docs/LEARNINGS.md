@@ -40,7 +40,9 @@ What worked, what bit us, and the rule each lesson became. Read this before star
 - **One score, one section per scene**, via a composition plan sized to the scene lengths (`tools/music.mjs`). When
   timing changes later, `tools/mix.mjs` time-stretches each section to its scene (pitch kept) instead of paying to
   re-compose.
-- **Duck both the score and the effects under the narration** (sidechain). Before ducking effects, a few puppy yips and
+- **Level every effect before mixing.** Generated effects vary wildly in loudness (one "server powering down" was as
+  loud as the voice); `tools/mix.mjs` normalises each to the same RMS, then applies the cue's gain.
+- **Duck both the score and the effects under the narration** (sidechain; effects need a fast attack, ~5 ms). Before ducking effects, a few puppy yips and
   barks landed within 2–5 dB of speech.
 - Targets that held up: −16 LUFS integrated, −1.5 dBTP, in 0.2 s windows ≥97% of loud speech has the score ≥12 dB and
   effects ≥8 dB below it. Check the score for vocals with speech-to-text (`tag_audio_events`).

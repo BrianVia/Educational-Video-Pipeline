@@ -13,6 +13,13 @@ const dur = +readFileSync('cues.js', 'utf8').match(/"duration":([\d.]+)/)[1];
 const sounds = existsSync('out/audio/sounds.json') ? JSON.parse(readFileSync('out/audio/sounds.json', 'utf8')) : [];
 const music = existsSync('assets/music/score.mp3');
 for (const s of sounds) if (!existsSync(`assets/sfx/${s.name}.mp3`)) throw new Error(`missing assets/sfx/${s.name}.mp3 (cue at ${s.t}s)`);
+// Generated effects come out at very different loudness, so each is levelled to the same average (RMS) level first;
+// a cue's gain is then relative to that level.
+const SFX_RMS = -24, level = {};
+for (const name of new Set(sounds.map(s => s.name))) {
+  const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', `assets/sfx/${name}.mp3`, '-af', 'volumedetect', '-f', 'null', '-'], { encoding: 'utf8' });
+  level[name] = SFX_RMS - +(r.stderr.match(/mean_volume: (-?[\d.]+) dB/)?.[1] ?? SFX_RMS);
+}
 
 const inputs = ['-i', 'out/audio/vo.wav', ...(music ? ['-i', 'assets/music/score.mp3'] : []), ...sounds.flatMap(s => [...(s.loop ? ['-stream_loop', '-1'] : []), '-i', `assets/sfx/${s.name}.mp3`])];
 // The narration keys two duckers: the score drops ~10 dB under speech, the effects ~6 dB, so neither covers a word.
@@ -33,9 +40,9 @@ if (music) {
 else f.push('[key]anullsink');
 sounds.forEach((s, i) => {
   const k = i + (music ? 2 : 1), fade = s.fade ? `,afade=t=in:d=${s.fade}` + (s.dur ? `,afade=t=out:st=${s.dur - s.fade}:d=${s.fade}` : '') : '';
-  f.push(`[${k}:a]aformat=channel_layouts=stereo${s.dur ? `,atrim=0:${s.dur}` : ''}${fade},volume=${s.gain}dB,adelay=${Math.round(s.t * 1000)}:all=1[s${i}]`);
+  f.push(`[${k}:a]aformat=channel_layouts=stereo${s.dur ? `,atrim=0:${s.dur}` : ''}${fade},volume=${(s.gain + level[s.name]).toFixed(1)}dB,adelay=${Math.round(s.t * 1000)}:all=1[s${i}]`);
 });
-if (sounds.length) f.push(`${sounds.map((_, i) => `[s${i}]`).join('')}amix=inputs=${sounds.length}:normalize=0:dropout_transition=0[sx]`, '[sx][key2]sidechaincompress=threshold=0.02:ratio=3:attack=15:release=250,asplit=2[sd][sstem]');
+if (sounds.length) f.push(`${sounds.map((_, i) => `[s${i}]`).join('')}amix=inputs=${sounds.length}:normalize=0:dropout_transition=0[sx]`, '[sx][key2]sidechaincompress=threshold=0.015:ratio=8:attack=5:release=300,asplit=2[sd][sstem]');
 else f.push('[key2]anullsink');
 const pad = `apad=whole_dur=${dur},atrim=0:${dur}`, bus = ['[vo]', ...(music ? ['[md]'] : []), ...(sounds.length ? ['[sd]'] : [])];
 f.push(`${bus.join('')}amix=inputs=${bus.length}:normalize=0:dropout_transition=0,${pad},loudnorm=I=-16:TP=-1.5:LRA=11[out]`);
