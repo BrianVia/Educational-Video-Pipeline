@@ -1,0 +1,665 @@
+WEBVTT
+
+00:00:01.500 --> 00:00:04.050
+Two in the morning. A client writes a row.
+
+00:00:04.100 --> 00:00:07.210
+The database answers: committed.
+
+00:00:07.860 --> 00:00:11.250
+Forty seconds later, the
+database machine dies.
+
+00:00:11.700 --> 00:00:15.538
+A minute after that, the service
+is back, on a different machine.
+
+00:00:15.588 --> 00:00:19.890
+Dashboards green. The
+on-call goes back to sleep.
+
+00:00:20.540 --> 00:00:23.010
+But that row is gone. And by morning,
+
+00:00:23.060 --> 00:00:26.250
+its ID belongs to a
+different user's record.
+
+00:00:27.900 --> 00:00:30.746
+Nothing was deleted. No
+bug in the application.
+
+00:00:30.796 --> 00:00:34.810
+This is replication working
+exactly as configured.
+
+00:00:35.260 --> 00:00:38.940
+By the end of this episode you'll
+be able to say precisely why,
+
+00:00:38.990 --> 00:00:40.970
+and what you'd change.
+
+00:00:43.720 --> 00:00:47.970
+Replication is holding the same data
+on several machines that talk over a
+
+00:00:48.020 --> 00:00:49.220
+network.
+
+00:00:49.280 --> 00:00:53.333
+Three reasons. Copies near
+your users cut latency.
+
+00:00:53.383 --> 00:00:58.110
+Copies survive a machine failing, so the
+system stays up and the data survives.
+
+00:00:58.160 --> 00:01:01.150
+And copies share the read load.
+
+00:01:02.300 --> 00:01:05.210
+If data never changed, you'd copy it once.
+
+00:01:05.260 --> 00:01:09.930
+Every hard part of replication
+is handling change.
+
+00:01:10.380 --> 00:01:14.298
+The common design puts one
+replica in charge: the leader.
+
+00:01:14.348 --> 00:01:17.370
+Also called the primary, or the source.
+
+00:01:17.620 --> 00:01:19.037
+Every write goes to the leader.
+
+00:01:19.087 --> 00:01:23.430
+It writes to its own disk, then streams
+the change to the other replicas:
+
+00:01:23.480 --> 00:01:25.010
+the followers.
+
+00:01:25.260 --> 00:01:27.578
+That stream is the replication log.
+
+00:01:27.628 --> 00:01:31.210
+Each follower applies every
+entry in the leader's order.
+
+00:01:31.260 --> 00:01:34.410
+Nothing skipped, nothing reordered.
+
+00:01:35.560 --> 00:01:38.253
+Reads can go anywhere, leader or follower.
+
+00:01:38.303 --> 00:01:40.497
+Writes, only to the leader.
+
+00:01:40.547 --> 00:01:43.910
+To a client, followers are read-only.
+
+00:01:45.060 --> 00:01:49.581
+One warning while the picture is
+simple: copies are not backups.
+
+00:01:49.631 --> 00:01:54.690
+Delete a row by mistake, and the
+delete replicates just as faithfully.
+
+00:01:55.840 --> 00:02:01.520
+Postgres, MySQL, Kafka, Raft-based
+systems: all this shape.
+
+00:02:01.570 --> 00:02:05.070
+The question that splits
+them: does the leader wait?
+
+00:02:06.320 --> 00:02:09.470
+A write arrives at the
+leader, with two followers.
+
+00:02:09.520 --> 00:02:11.630
+Time runs down the page.
+
+00:02:12.780 --> 00:02:15.663
+With follower one, the
+leader is synchronous:
+
+00:02:15.713 --> 00:02:19.256
+it sends the change and waits
+for the follower to confirm it,
+
+00:02:19.306 --> 00:02:21.770
+before telling the client success.
+
+00:02:22.220 --> 00:02:26.730
+With follower two, it's asynchronous:
+send the change and move on.
+
+00:02:26.780 --> 00:02:27.980
+No waiting.
+
+00:02:28.920 --> 00:02:30.690
+Normally the gap is under a second.
+
+00:02:30.740 --> 00:02:32.670
+But nothing guarantees it;
+
+00:02:32.720 --> 00:02:36.870
+a recovering or overloaded
+follower can fall minutes behind.
+
+00:02:38.020 --> 00:02:42.470
+Synchronous buys something precise:
+when the client hears "committed",
+
+00:02:42.520 --> 00:02:44.738
+the write is on two machines.
+
+00:02:44.788 --> 00:02:48.530
+Lose the leader, and the
+follower still has it.
+
+00:02:48.980 --> 00:02:52.637
+Now the cost. Follower
+one stops responding.
+
+00:02:52.687 --> 00:02:56.114
+Crashed, or the network
+dropped; nobody can tell.
+
+00:02:56.164 --> 00:02:58.530
+What happens to the next write?
+
+00:03:03.180 --> 00:03:03.990
+It blocks.
+
+00:03:04.040 --> 00:03:08.950
+The leader can't confirm anything until
+its synchronous follower answers.
+
+00:03:09.000 --> 00:03:13.850
+One quiet follower, and the whole
+database stops taking writes.
+
+00:03:15.500 --> 00:03:18.670
+So nobody makes every
+follower synchronous.
+
+00:03:18.720 --> 00:03:23.663
+The usual compromise: one synchronous
+follower, the rest asynchronous.
+
+00:03:23.713 --> 00:03:27.930
+If it goes quiet, an asynchronous
+one takes over the role.
+
+00:03:28.180 --> 00:03:32.722
+The guarantee: every confirmed
+write lives on at least two nodes.
+
+00:03:32.772 --> 00:03:35.650
+This is called semi-synchronous.
+
+00:03:36.800 --> 00:03:40.670
+Fully asynchronous is the other
+extreme: the leader never waits,
+
+00:03:40.720 --> 00:03:44.990
+and keeps taking writes even
+if every follower lags.
+
+00:03:45.240 --> 00:03:49.963
+The price: a confirmed write that hasn't
+reached a follower lives on one disk.
+
+00:03:50.013 --> 00:03:53.590
+If the leader dies for
+good, that write is gone.
+
+00:03:53.640 --> 00:03:55.910
+Committed, as far as the client knows.
+
+00:03:55.960 --> 00:03:57.430
+Not durable.
+
+00:03:59.180 --> 00:04:02.790
+Followers come and go: one
+added for read capacity,
+
+00:04:02.840 --> 00:04:04.830
+one replacing a dead machine.
+
+00:04:04.880 --> 00:04:08.010
+How does a new one get a correct copy?
+
+00:04:08.260 --> 00:04:09.820
+Not by copying the files.
+
+00:04:09.870 --> 00:04:11.943
+Clients write the whole time,
+
+00:04:11.993 --> 00:04:16.410
+so a plain copy catches each file
+at a different moment: together,
+
+00:04:16.460 --> 00:04:18.610
+a state that never existed.
+
+00:04:19.760 --> 00:04:25.250
+Instead: take a consistent snapshot of
+the leader, ideally without locking it;
+
+00:04:25.300 --> 00:04:27.230
+the same machinery backups use.
+
+00:04:27.280 --> 00:04:29.470
+Ship it to the new node.
+
+00:04:29.920 --> 00:04:31.710
+Then the detail that makes it work:
+
+00:04:31.760 --> 00:04:36.174
+the snapshot carries an exact
+position in the replication log.
+
+00:04:36.224 --> 00:04:40.170
+Postgres calls it the log
+sequence number; MySQL,
+
+00:04:40.220 --> 00:04:43.630
+binlog coordinates or
+global transaction IDs.
+
+00:04:44.280 --> 00:04:49.341
+The new follower connects to the leader
+and asks for everything after that
+
+00:04:49.391 --> 00:04:53.290
+position. Once the backlog
+is applied, it's caught up,
+
+00:04:53.340 --> 00:04:56.230
+and simply keeps consuming the stream.
+
+00:04:57.380 --> 00:05:00.310
+The same trick serves a
+follower that was merely away.
+
+00:05:00.360 --> 00:05:03.266
+Say one lost power for
+three hours and comes back.
+
+00:05:03.316 --> 00:05:05.970
+What's the first thing
+it tells the leader?
+
+00:05:10.120 --> 00:05:15.163
+Its position. Each follower keeps
+its own copy of the log on disk,
+
+00:05:15.213 --> 00:05:17.723
+so it knows the last entry it applied.
+
+00:05:17.773 --> 00:05:21.750
+It asks for everything
+since, and catches up.
+
+00:05:22.900 --> 00:05:25.543
+Two catches. Catch-up is heavy:
+
+00:05:25.593 --> 00:05:29.730
+three hours of writes land on
+leader and follower at once.
+
+00:05:29.980 --> 00:05:32.730
+And the leader must
+still have that backlog.
+
+00:05:32.780 --> 00:05:36.677
+It keeps entries until every
+follower confirms them,
+
+00:05:36.727 --> 00:05:38.959
+or at some point deletes them.
+
+00:05:39.009 --> 00:05:43.743
+Delete too early, and a returning
+follower can't recover from the log;
+
+00:05:43.793 --> 00:05:46.170
+it must be rebuilt from a backup.
+
+00:05:47.920 --> 00:05:51.390
+Now the hard case. The leader is gone.
+
+00:05:52.040 --> 00:05:55.210
+A follower must be promoted,
+clients repointed,
+
+00:05:55.260 --> 00:05:57.510
+the other followers switched over.
+
+00:05:57.560 --> 00:06:02.870
+That's failover, by hand or
+automatically, in three steps.
+
+00:06:03.320 --> 00:06:05.470
+One: decide the leader is dead.
+
+00:06:05.520 --> 00:06:08.603
+Nothing can tell a crash
+from a slow network,
+
+00:06:08.653 --> 00:06:11.323
+so nearly every system uses a timeout.
+
+00:06:11.373 --> 00:06:15.270
+No heartbeat for thirty
+seconds, say: declared dead.
+
+00:06:15.720 --> 00:06:19.470
+Two: pick the new leader, by
+vote or by a controller node.
+
+00:06:19.520 --> 00:06:24.310
+The right choice is the follower with
+the most of the old leader's log.
+
+00:06:24.760 --> 00:06:28.790
+Three: reconfigure. Writes
+go to the new leader.
+
+00:06:28.840 --> 00:06:32.630
+If the old one returns, it
+must be made to step down;
+
+00:06:32.680 --> 00:06:34.870
+it may still think it's in charge.
+
+00:06:36.520 --> 00:06:40.210
+Now our puzzle. Replication
+is asynchronous.
+
+00:06:40.260 --> 00:06:45.590
+The leader confirmed write forty-two, then
+died before any follower received it.
+
+00:06:45.640 --> 00:06:49.798
+The best follower has up to
+forty-one, and gets promoted.
+
+00:06:49.848 --> 00:06:52.070
+What happens to forty-two?
+
+00:06:57.220 --> 00:06:59.830
+It's dropped. The new leader never saw it,
+
+00:06:59.880 --> 00:07:02.950
+and is already taking writes
+that may conflict with it.
+
+00:07:03.000 --> 00:07:04.183
+The usual rule:
+
+00:07:04.233 --> 00:07:08.530
+an old leader's unreplicated writes
+are discarded when it rejoins.
+
+00:07:08.980 --> 00:07:15.090
+That's the lost row. "Committed"
+meant one disk, and that disk died.
+
+00:07:16.240 --> 00:07:17.250
+The second half.
+
+00:07:17.300 --> 00:07:21.763
+The new leader's auto-increment
+counter also stopped at forty-one,
+
+00:07:21.813 --> 00:07:24.921
+so the next insert gets
+ID forty-two again.
+
+00:07:24.971 --> 00:07:29.070
+Inside the database that's fine;
+the old forty-two is gone.
+
+00:07:29.520 --> 00:07:32.830
+The trouble is anything
+outside that remembered it.
+
+00:07:32.880 --> 00:07:38.163
+In a 2012 GitHub incident, the
+same IDs were also keys in Redis.
+
+00:07:38.213 --> 00:07:41.270
+After the reuse the two stores disagreed,
+
+00:07:41.320 --> 00:07:44.270
+and some users saw another
+user's private data.
+
+00:07:44.320 --> 00:07:49.470
+Discarded writes are most dangerous when
+something outside the database already
+
+00:07:49.520 --> 00:07:50.750
+acted on them.
+
+00:07:52.400 --> 00:07:57.443
+Two more hazards. In some faults, two
+nodes both believe they're leader:
+
+00:07:57.493 --> 00:08:01.850
+split brain. Both take writes;
+nothing reconciles them.
+
+00:08:01.900 --> 00:08:07.150
+A safety catch that shuts one down
+can, built carelessly, shut down both.
+
+00:08:08.300 --> 00:08:11.450
+And the timeout has no right value.
+
+00:08:11.500 --> 00:08:15.103
+Long, and every real
+failure is a long outage.
+
+00:08:15.153 --> 00:08:19.263
+Short, and a load spike triggers
+a failover you didn't need,
+
+00:08:19.313 --> 00:08:21.770
+on a system already struggling.
+
+00:08:22.920 --> 00:08:27.350
+No clean fix exists, so some
+teams keep failover manual.
+
+00:08:27.400 --> 00:08:31.170
+The one rule: promote the
+most up-to-date follower.
+
+00:08:31.220 --> 00:08:37.110
+Seconds of lost writes may be
+tolerable; days is a catastrophe.
+
+00:08:38.860 --> 00:08:44.970
+One last decision sits under all of
+this: what, exactly, goes in the log?
+
+00:08:45.420 --> 00:08:47.517
+Option one: the statements.
+
+00:08:47.567 --> 00:08:51.498
+Every INSERT, UPDATE and
+DELETE, shipped as text;
+
+00:08:51.548 --> 00:08:54.970
+each follower runs them as
+if a client had sent them.
+
+00:08:55.420 --> 00:08:58.050
+Here's an insert that
+stamps a row with NOW.
+
+00:08:58.100 --> 00:09:01.322
+The leader runs it, logs
+the statement, ships it.
+
+00:09:01.372 --> 00:09:03.610
+What do the followers store?
+
+00:09:08.260 --> 00:09:09.663
+Each reads its own clock.
+
+00:09:09.713 --> 00:09:13.141
+Three replicas, three values for one row.
+
+00:09:13.191 --> 00:09:18.450
+Statements break on anything
+nondeterministic: NOW, RAND,
+
+00:09:18.500 --> 00:09:20.290
+triggers with side effects.
+
+00:09:20.340 --> 00:09:25.307
+And a statement that depends on existing
+data must run everywhere in exactly the
+
+00:09:25.357 --> 00:09:26.770
+leader's order.
+
+00:09:27.920 --> 00:09:31.030
+MySQL used statements before 5.1,
+
+00:09:31.080 --> 00:09:35.710
+and now switches to rows whenever
+a statement isn't deterministic.
+
+00:09:36.860 --> 00:09:39.570
+Option two: ship the write-ahead log.
+
+00:09:39.620 --> 00:09:44.202
+The storage engine already appends every
+change to a log for crash recovery.
+
+00:09:44.252 --> 00:09:48.458
+Send those same bytes, and the
+follower rebuilds identical files.
+
+00:09:48.508 --> 00:09:50.970
+Postgres and Oracle do this.
+
+00:09:51.420 --> 00:09:54.543
+The catch: the bytes name disk blocks,
+
+00:09:54.593 --> 00:09:57.940
+so the follower is tied to
+the leader's storage engine,
+
+00:09:57.990 --> 00:09:59.990
+usually its exact version.
+
+00:10:00.040 --> 00:10:03.423
+You can't upgrade followers
+first and fail over to them.
+
+00:10:03.473 --> 00:10:05.930
+Upgrades mean downtime.
+
+00:10:07.080 --> 00:10:10.630
+Option three: a logical log, in rows.
+
+00:10:10.680 --> 00:10:16.410
+An insert carries the new row; a delete,
+enough to identify the row; an update,
+
+00:10:16.460 --> 00:10:21.270
+the key and the new values; then
+a commit record per transaction.
+
+00:10:21.920 --> 00:10:24.083
+That's independent of the storage engine,
+
+00:10:24.133 --> 00:10:28.150
+so versions can differ and upgrades
+roll with almost no downtime.
+
+00:10:28.200 --> 00:10:32.070
+And since it's readable, other
+systems can consume it: a warehouse,
+
+00:10:32.120 --> 00:10:36.110
+a search index, a cache.
+That's change data capture.
+
+00:10:38.360 --> 00:10:40.150
+Back to two in the morning.
+
+00:10:40.600 --> 00:10:44.290
+The row was lost because
+replication was asynchronous:
+
+00:10:44.340 --> 00:10:46.330
+"committed" meant one disk,
+
+00:10:46.380 --> 00:10:49.870
+and failover promoted a follower
+that never got the write.
+
+00:10:49.920 --> 00:10:54.510
+The ID was reused because the new
+leader's counter was behind too,
+
+00:10:54.560 --> 00:10:58.470
+and a cache outside the database
+remembered the old meaning.
+
+00:10:59.620 --> 00:11:03.303
+What would you change?
+Semi-synchronous replication:
+
+00:11:03.353 --> 00:11:06.650
+no write is confirmed
+until one follower has it,
+
+00:11:06.700 --> 00:11:08.837
+and that follower is the one you promote.
+
+00:11:08.887 --> 00:11:12.770
+Forty-two survives; the
+counter never rewinds.
+
+00:11:12.820 --> 00:11:17.370
+The price: writes stall whenever
+that follower goes quiet,
+
+00:11:17.420 --> 00:11:19.490
+until another takes its place.
+
+00:11:20.640 --> 00:11:24.494
+That's single-leader replication:
+one node orders the writes,
+
+00:11:24.544 --> 00:11:29.280
+followers replay the log, and a position
+in that log is how a follower joins,
+
+00:11:29.330 --> 00:11:31.470
+catches up, and gets chosen.
+
+00:11:32.620 --> 00:11:36.690
+Next time: the leader is
+healthy, every follower alive,
+
+00:11:36.740 --> 00:11:39.970
+and a user still watches
+their own comment vanish.
+
+00:11:40.020 --> 00:11:42.090
+Replication lag.

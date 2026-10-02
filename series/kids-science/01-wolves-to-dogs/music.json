@@ -1,0 +1,70 @@
+{
+ "all": [
+  "instrumental",
+  "children's storybook animation score",
+  "gentle",
+  "warm",
+  "soft dynamics under narration",
+  "84 BPM"
+ ],
+ "avoid": [
+  "vocals",
+  "singing",
+  "choir",
+  "heavy drums",
+  "electronic",
+  "distortion",
+  "loud brass",
+  "horror"
+ ],
+ "sections": {
+  "s01": [
+   "[Intro] cozy night at home, curious and a little funny",
+   "celesta",
+   "pizzicato strings",
+   "soft acoustic guitar"
+  ],
+  "s02": [
+   "[Verse] looking through an old family album, nostalgic, then mysterious as the pages fly back in time",
+   "music box",
+   "warm strings",
+   "harp glissando"
+  ],
+  "s03": [
+   "[Verse] a snowy Ice Age valley at night, wonder, calm and cold",
+   "sustained soft strings",
+   "harp",
+   "sparse flute"
+  ],
+  "s04": [
+   "[Bridge] wolves at the edge of a campfire, quiet gentle suspense, then warm",
+   "low warm drone",
+   "soft frame drum heartbeat",
+   "cello"
+  ],
+  "s05": [
+   "[Build] generations passing, time flowing, slowly building wonder",
+   "harp arpeggios",
+   "strings",
+   "glockenspiel"
+  ],
+  "s06": [
+   "[Verse] a playful science experiment with foxes on a snowy farm",
+   "pizzicato strings",
+   "clarinet",
+   "light woodblock"
+  ],
+  "s07": [
+   "[Chorus] a joyful parade of many kinds of dogs in a sunny meadow",
+   "bright acoustic ensemble",
+   "ukulele",
+   "bouncy bass"
+  ],
+  "s08": [
+   "[Outro] back home under the moon, the opening theme returns as a lullaby and resolves",
+   "soft piano",
+   "celesta",
+   "warm strings"
+  ]
+ }
+}

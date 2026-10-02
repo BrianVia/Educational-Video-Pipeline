@@ -1,0 +1,13 @@
+{
+ "all": ["instrumental", "thoughtful explainer underscore", "minimal", "warm", "soft dynamics under narration", "lo-fi", "90 BPM"],
+ "avoid": ["vocals", "singing", "choir", "heavy drums", "EDM drops", "distortion", "loud brass", "horror", "corporate jingle"],
+ "sections": {
+  "s01": ["[Intro] 2 a.m. on call, quiet and a little uneasy, a mystery to solve", "soft felt piano", "low synth pad", "gentle clock-like pulse"],
+  "s02": ["[Verse] calm curiosity, laying out a simple picture", "felt piano", "warm Rhodes", "brushed hi-hat"],
+  "s03": ["[Verse] a measured, steady pulse, weighing a trade-off", "Rhodes", "upright bass", "soft rim clicks"],
+  "s04": ["[Verse] steady and methodical, catching up", "felt piano", "warm pad", "light shaker"],
+  "s05": ["[Bridge] tension builds during a failure and failover, then settles", "low pad", "pulsing synth bass", "sparse piano"],
+  "s06": ["[Verse] analytical and light, comparing options", "plucked guitar", "Rhodes", "soft brushes"],
+  "s07": ["[Outro] resolution, the puzzle solved, calm and satisfied", "felt piano", "warm strings pad", "gentle bells"]
+ }
+}

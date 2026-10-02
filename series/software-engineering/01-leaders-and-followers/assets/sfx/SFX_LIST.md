@@ -1,0 +1,16 @@
+# Sound effects
+
+Generated with ElevenLabs sound effects (tools/sfx.mjs reads this list). One line per effect:
+`name | description for the generator | seconds`
+
+room_quiet | a quiet room at night, faint computer fan hum, very soft, loopable | 20
+msg_send | a very soft quick whoosh of a small paper note flying, subtle UI sound | 0.5
+log_append | a small paper card placed onto a stack, soft tap | 0.5
+ack_click | a soft satisfying confirmation click, gentle, not digital beep | 0.4
+node_down | a computer powering down: a short descending hum and a soft click | 1.5
+crown_move | a light magical chime as a small crown floats and lands, subtle | 1
+alarm_soft | a soft pager buzz in a quiet room, two short buzzes | 1.5
+keyboard | a few soft keystrokes on a laptop keyboard | 1.5
+duck_squeak | a single soft, small rubber duck squeak, cute and quiet | 0.5
+page_turn | a single notebook page turning, close and crisp | 1
+crack | a short dry crack like a pencil line snapping, for a network link breaking, not violent | 0.8

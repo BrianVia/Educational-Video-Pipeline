@@ -1,0 +1,147 @@
+# Leaders and Followers: single-leader replication. DDIA 2e ch. 6, episode 1 of 4. Working engineers.
+# Format: see tools/script.mjs.  [id] narration   (seconds) silence   (seconds name) named silence
+
+== s01 Hook: the row that was committed
+(1.5)
+[s01a] Two in the morning. A client writes a row. The database answers: committed.
+(1.0)
+[s01b] Forty seconds later, the database machine dies.
+(0.8)
+[s01c] A minute after that, the service is back, on a different machine. Dashboards green. The on-call goes back to sleep.
+(1.0)
+[s01d] But that row is gone. And by morning, its ID belongs to a different user's record.
+(2.0)
+[s01e] Nothing was deleted. No bug in the application. This is replication working exactly as configured.
+(0.8)
+[s01f] By the end of this episode you'll be able to say precisely why, and what you'd change.
+(2.5 s01title)
+
+== s02 One leader, many copies
+(0.6)
+[s02a] Replication is holding the same data on several machines that talk over a network.
+(0.6)
+[s02b] Three reasons. Copies near your users cut latency. Copies survive a machine failing, so the system stays up and the data survives. And copies share the read load.
+(1.5)
+[s02c] If data never changed, you'd copy it once. Every hard part of replication is handling change.
+(0.8)
+[s02d] The common design puts one replica in charge: the leader. Also called the primary, or the source.
+(0.6)
+[s02e] Every write goes to the leader. It writes to its own disk, then streams the change to the other replicas: the followers.
+(0.6)
+[s02f] That stream is the replication log. Each follower applies every entry in the leader's order. Nothing skipped, nothing reordered.
+(1.5)
+[s02g] Reads can go anywhere, leader or follower. Writes, only to the leader. To a client, followers are read-only.
+(1.5)
+[s02h] One warning while the picture is simple: copies are not backups. Delete a row by mistake, and the delete replicates just as faithfully.
+(1.5)
+[s02i] Postgres, MySQL, Kafka, Raft-based systems: all this shape. The question that splits them: does the leader wait?
+(1.0)
+
+== s03 Does the leader wait?
+(0.6)
+[s03a] A write arrives at the leader, with two followers. Time runs down the page.
+(1.5)
+[s03b] With follower one, the leader is synchronous: it sends the change and waits for the follower to confirm it, before telling the client success.
+(0.8)
+[s03c] With follower two, it's asynchronous: send the change and move on. No waiting.
+(1.5)
+[s03d] Normally the gap is under a second. But nothing guarantees it; a recovering or overloaded follower can fall minutes behind.
+(1.5)
+[s03e] Synchronous buys something precise: when the client hears "committed", the write is on two machines. Lose the leader, and the follower still has it.
+(0.8)
+[s03f] Now the cost. Follower one stops responding. Crashed, or the network dropped; nobody can tell. What happens to the next write?
+(5 s03q)
+[s03g] It blocks. The leader can't confirm anything until its synchronous follower answers. One quiet follower, and the whole database stops taking writes.
+(2.0)
+[s03h] So nobody makes every follower synchronous. The usual compromise: one synchronous follower, the rest asynchronous. If it goes quiet, an asynchronous one takes over the role.
+(0.6)
+[s03i] The guarantee: every confirmed write lives on at least two nodes. This is called semi-synchronous.
+(1.5)
+[s03j] Fully asynchronous is the other extreme: the leader never waits, and keeps taking writes even if every follower lags.
+(0.6)
+[s03k] The price: a confirmed write that hasn't reached a follower lives on one disk. If the leader dies for good, that write is gone. Committed, as far as the client knows. Not durable.
+(1.5)
+
+== s04 Joining late, catching up
+(0.6)
+[s04a] Followers come and go: one added for read capacity, one replacing a dead machine. How does a new one get a correct copy?
+(0.6)
+[s04b] Not by copying the files. Clients write the whole time, so a plain copy catches each file at a different moment: together, a state that never existed.
+(1.5)
+[s04c] Instead: take a consistent snapshot of the leader, ideally without locking it; the same machinery backups use. Ship it to the new node.
+(0.8)
+[s04d] Then the detail that makes it work: the snapshot carries an exact position in the replication log. Postgres calls it the log sequence number; MySQL, binlog coordinates or global transaction IDs.
+(1.0)
+[s04e] The new follower connects to the leader and asks for everything after that position. Once the backlog is applied, it's caught up, and simply keeps consuming the stream.
+(1.5)
+[s04f] The same trick serves a follower that was merely away. Say one lost power for three hours and comes back. What's the first thing it tells the leader?
+(4.5 s04q)
+[s04g] Its position. Each follower keeps its own copy of the log on disk, so it knows the last entry it applied. It asks for everything since, and catches up.
+(1.5)
+[s04h] Two catches. Catch-up is heavy: three hours of writes land on leader and follower at once.
+(0.6)
+[s04i] And the leader must still have that backlog. It keeps entries until every follower confirms them, or at some point deletes them. Delete too early, and a returning follower can't recover from the log; it must be rebuilt from a backup.
+(1.5)
+
+== s05 When the leader dies
+(0.6)
+[s05a] Now the hard case. The leader is gone.
+(1.0)
+[s05b] A follower must be promoted, clients repointed, the other followers switched over. That's failover, by hand or automatically, in three steps.
+(0.8)
+[s05c] One: decide the leader is dead. Nothing can tell a crash from a slow network, so nearly every system uses a timeout. No heartbeat for thirty seconds, say: declared dead.
+(0.8)
+[s05d] Two: pick the new leader, by vote or by a controller node. The right choice is the follower with the most of the old leader's log.
+(0.8)
+[s05e] Three: reconfigure. Writes go to the new leader. If the old one returns, it must be made to step down; it may still think it's in charge.
+(2.0)
+[s05f] Now our puzzle. Replication is asynchronous. The leader confirmed write forty-two, then died before any follower received it. The best follower has up to forty-one, and gets promoted. What happens to forty-two?
+(5.5 s05q)
+[s05g] It's dropped. The new leader never saw it, and is already taking writes that may conflict with it. The usual rule: an old leader's unreplicated writes are discarded when it rejoins.
+(0.8)
+[s05h] That's the lost row. "Committed" meant one disk, and that disk died.
+(1.5)
+[s05i] The second half. The new leader's auto-increment counter also stopped at forty-one, so the next insert gets ID forty-two again. Inside the database that's fine; the old forty-two is gone.
+(0.8)
+[s05j] The trouble is anything outside that remembered it. In a 2012 GitHub incident, the same IDs were also keys in Redis. After the reuse the two stores disagreed, and some users saw another user's private data. Discarded writes are most dangerous when something outside the database already acted on them.
+(2.0)
+[s05k] Two more hazards. In some faults, two nodes both believe they're leader: split brain. Both take writes; nothing reconciles them. A safety catch that shuts one down can, built carelessly, shut down both.
+(1.5)
+[s05l] And the timeout has no right value. Long, and every real failure is a long outage. Short, and a load spike triggers a failover you didn't need, on a system already struggling.
+(1.5)
+[s05m] No clean fix exists, so some teams keep failover manual. The one rule: promote the most up-to-date follower. Seconds of lost writes may be tolerable; days is a catastrophe.
+(1.5)
+
+== s06 What's in the log
+(0.6)
+[s06a] One last decision sits under all of this: what, exactly, goes in the log?
+(0.8)
+[s06b] Option one: the statements. Every INSERT, UPDATE and DELETE, shipped as text; each follower runs them as if a client had sent them.
+(0.8)
+[s06c] Here's an insert that stamps a row with NOW. The leader runs it, logs the statement, ships it. What do the followers store?
+(5 s06q)
+[s06d] Each reads its own clock. Three replicas, three values for one row. Statements break on anything nondeterministic: NOW, RAND, triggers with side effects. And a statement that depends on existing data must run everywhere in exactly the leader's order.
+(1.5)
+[s06e] MySQL used statements before 5.1, and now switches to rows whenever a statement isn't deterministic.
+(1.5)
+[s06f] Option two: ship the write-ahead log. The storage engine already appends every change to a log for crash recovery. Send those same bytes, and the follower rebuilds identical files. Postgres and Oracle do this.
+(0.8)
+[s06g] The catch: the bytes name disk blocks, so the follower is tied to the leader's storage engine, usually its exact version. You can't upgrade followers first and fail over to them. Upgrades mean downtime.
+(1.5)
+[s06h] Option three: a logical log, in rows. An insert carries the new row; a delete, enough to identify the row; an update, the key and the new values; then a commit record per transaction.
+(1.0)
+[s06i] That's independent of the storage engine, so versions can differ and upgrades roll with almost no downtime. And since it's readable, other systems can consume it: a warehouse, a search index, a cache. That's change data capture.
+(2.0)
+
+== s07 Recap
+(0.6)
+[s07a] Back to two in the morning.
+(0.8)
+[s07b] The row was lost because replication was asynchronous: "committed" meant one disk, and failover promoted a follower that never got the write. The ID was reused because the new leader's counter was behind too, and a cache outside the database remembered the old meaning.
+(1.5)
+[s07c] What would you change? Semi-synchronous replication: no write is confirmed until one follower has it, and that follower is the one you promote. Forty-two survives; the counter never rewinds. The price: writes stall whenever that follower goes quiet, until another takes its place.
+(1.5)
+[s07d] That's single-leader replication: one node orders the writes, followers replay the log, and a position in that log is how a follower joins, catches up, and gets chosen.
+(1.5)
+[s07e] Next time: the leader is healthy, every follower alive, and a user still watches their own comment vanish. Replication lag.
+(3.0 s07end)
