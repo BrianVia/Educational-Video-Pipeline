@@ -270,6 +270,7 @@ async function setup() {
   paperG = makePaper(); grainC = makeGrain(); glowTex = makeGlowTex(); letG = createGraphics(W, H); letG.pixelDensity(1);
   outC = document.getElementById('out'); outX = outC.getContext('2d');
   await document.fonts.load('800 100px "Baloo 2"');
+  await Promise.all([...document.fonts].map(f => f.load()));   // every @font-face the page declares (e.g. a code font)
   window.ready = true;
   if (!location.search.includes('render')) devUI();
 }
