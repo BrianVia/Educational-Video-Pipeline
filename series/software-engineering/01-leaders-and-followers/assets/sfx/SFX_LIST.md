@@ -32,6 +32,10 @@ paper_tear | a small paper card torn off a strip, short and soft | 0.6
 
 ## s05
 
+timer_tick | soft quick stopwatch ticks in a quiet room, loopable | 4
+eraser_rub | a pencil eraser rubbing paper, two short strokes | 0.8
+card_crumple | a small paper card crumpling softly, brief | 0.8
+breaker_trip | a heavy electrical breaker lever thrown, a dull clack | 0.8
 
 ## s06
 
