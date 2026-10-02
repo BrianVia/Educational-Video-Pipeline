@@ -18,4 +18,4 @@ tests it), and that every breed is one kind of animal. Four "what do you think?"
 | `assets/` | Recorded narration (`vo/`), effects (`sfx/`, listed in `SFX_LIST.md`), score (`music/`) |
 | `captions/` | English SRT and VTT |
 
-Build it with the commands in the root README, using `--ep=01`.
+Build it with the commands in the root README, using `--ep=kids-science/01`.

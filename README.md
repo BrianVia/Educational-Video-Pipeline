@@ -4,19 +4,23 @@ Hand-painted educational cartoons for kids, made in code. Every frame is painted
 and ink) and rendered in headless Chrome on the GPU. Narration, sound effects and music come from ElevenLabs. Each
 action is keyed to a narration word, so the voice, the pauses and the animation stay in sync through any revision.
 
-## Episodes
+## Series
 
-| # | Episode | Ages | Runtime | Folder |
-|---|---|---|---|---|
-| 01 | Biscuit's Wild Family: How Wolves Became Dogs | 7–10 | 7:02 (final: v4) | [`episodes/01-wolves-to-dogs`](episodes/01-wolves-to-dogs) |
+| Series | Audience | Episodes |
+|---|---|---|
+| `series/kids-science/` | ages 7–10 | 01 · Biscuit's Wild Family: How Wolves Became Dogs (7:02, final v4) |
+| `series/software-engineering/` | working engineers | in progress: *Designing Data-Intensive Applications* (2nd ed.) ch. 6, Replication |
+
+Each series folder can hold a `series.json` and shared notes (audience, narrator, style) that its episodes follow.
+Source books live in `library/` and are never committed.
 
 ## Layout
 
 | path | what it is |
 |---|---|
-| `episodes/NN-slug/` | One episode: `episode.txt` (narration + pauses), `episode.json` (title, voice), `scenes/`, `assets/` (voice, effects, score), `captions/`, `docs/` (research, storyboard, style, timed script, production notes), `studio.html`. Renders go to its `out/` (not committed). |
+| `series/<series>/NN-slug/` | One episode: `episode.txt` (narration + pauses), `episode.json` (title, voice), `scenes/`, `assets/` (voice, effects, score), `captions/`, `docs/` (research, storyboard, style, timed script, production notes), `studio.html`. Renders go to its `out/` (not committed). |
 | `src/` | Shared engine (`core.js`, `timeline.js`), the cast (`cast/canid.js` for every wolf, dog and fox; `cast/people.js`), and the world (`props.js`: environments, album, labels, threads, pointer, wipes). |
-| `tools/` | Narration, timeline, effects, score, mix and delivery tools. Each runs inside an episode (`--ep=NN`). |
+| `tools/` | Narration, timeline, effects, score, mix and delivery tools. Each runs inside an episode (`--ep=<series>/NN`). |
 | `render.mjs` | Headless renderer: contact sheets, strips, crops, clips, frames, sound cues. |
 | `docs/` | Shared guides: `LEARNINGS.md` (read first), `ANIMATION_GUIDE.md`, `CANID_API.md`, `WORLD_API.md`. |
 | `.claude/skills/make-episode/` | The step-by-step recipe for making or revising an episode. |
@@ -27,16 +31,16 @@ The full recipe is in [`.claude/skills/make-episode/SKILL.md`](.claude/skills/ma
 
 ```bash
 npm install
-node tools/voice.mjs --ep=01          # record new or changed narration lines (cached)
-node tools/timeline.mjs --ep=01       # cues, narration track, captions, timed script
-node tools/sfx.mjs --ep=01            # effects listed in assets/sfx/SFX_LIST.md
-node tools/music.mjs --ep=01          # score, one section per scene
-node render.mjs --ep=01 --sounds && node tools/mix.mjs --ep=01
-node render.mjs --ep=01 --frames --workers=4
-node tools/deliver.mjs --ep=01 [--to=host:path]   # → out/final/vN/, never overwrites
+node tools/voice.mjs --ep=kids-science/01          # record new or changed narration lines (cached)
+node tools/timeline.mjs --ep=kids-science/01       # cues, narration track, captions, timed script
+node tools/sfx.mjs --ep=kids-science/01            # effects listed in assets/sfx/SFX_LIST.md
+node tools/music.mjs --ep=kids-science/01          # score, one section per scene
+node render.mjs --ep=kids-science/01 --sounds && node tools/mix.mjs --ep=kids-science/01
+node render.mjs --ep=kids-science/01 --frames --workers=4
+node tools/deliver.mjs --ep=kids-science/01 [--to=host:path]   # → out/final/vN/, never overwrites
 ```
 
-Open `episodes/NN-slug/studio.html` in Chrome to scrub an episode (`?t=95` jumps to a time).
+Open `series/<series>/NN-slug/studio.html` in Chrome to scrub an episode (`?t=95` jumps to a time).
 
 ## Setup
 

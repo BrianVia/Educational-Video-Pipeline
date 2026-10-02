@@ -3,3 +3,4 @@ out/
 .env
 .chrome/
 .claude/worktrees/
+library/

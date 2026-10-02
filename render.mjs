@@ -20,7 +20,7 @@ import { mkdirSync, writeFileSync, existsSync, statSync, renameSync, readdirSync
 import { homedir } from 'node:os';
 import { enterEpisode } from './tools/ep.mjs';
 
-// Everything below runs inside one episode folder (studio.html, out/, the soundtrack): --ep=NN picks it.
+// Everything below runs inside one episode folder (studio.html, out/, the soundtrack): --ep=<series>/<NN> picks it.
 enterEpisode();
 import { dirname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';

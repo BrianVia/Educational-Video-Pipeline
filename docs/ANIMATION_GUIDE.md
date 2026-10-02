@@ -2,7 +2,7 @@
 
 Read this, then your episode's `docs/STYLE.md` and `docs/STORYBOARD.md`, the shared `docs/CANID_API.md` and
 `docs/WORLD_API.md`, and the episode's timed script `docs/SCRIPT_TIMED.md`. Facts live in the episode's
-`docs/research.md`: never show anything that contradicts it. Paths below starting with `episodes/NN/` are inside your
+`docs/research.md`: never show anything that contradicts it. Paths below starting with `series/<series>/NN-slug/` are inside your
 episode folder; `src/`, `docs/`, `tools/` and `render.mjs` are shared at the repo root.
 
 The engine and its animation principles come from ClaudeAnimationBase. Its guide
@@ -25,7 +25,7 @@ Picture the child watching once, on a tablet: where is their eye, and do they un
 
 ## Files and structure
 
-- One file per scene: `episodes/NN/scenes/s03.js`, wrapped in an IIFE, ending with `shots([...])`. Add its script tag
+- One file per scene: `series/<series>/NN-slug/scenes/s03.js`, wrapped in an IIFE, ending with `shots([...])`. Add its script tag
   in the episode's `studio.html` at `<!-- SCENES -->`, in scene order. Only edit your own scene files. If a shared helper is missing
   or broken, write a private one in your file and report it.
 - Shot start times come from cues: `shots([[S('s03')[0], pack], [L('s03e').t0 - .3, pinecone], ...])`. A shot function
@@ -53,10 +53,10 @@ Picture the child watching once, on a tablet: where is their eye, and do they un
 You can't see motion by reading code. For every shot:
 
 ```bash
-node render.mjs --ep=NN --sheet=<first, middle, last and key-word times> --cols=4 --w=480 --out=out/check/s03_a.jpg
-node render.mjs --ep=NN --strip=<a>:<b> --cols=6 --w=320 --out=out/check/s03_strip.jpg   # every frame of a key motion
-node render.mjs --ep=NN --sheet=<t> --crop=x,y,w,h --w=600 --out=out/check/s03_face.jpg  # details
-node render.mjs --ep=NN --clip=<a>:<b> --out=out/check/s03.mp4                             # with narration, to check sync
+node render.mjs --ep=<series>/NN --sheet=<first, middle, last and key-word times> --cols=4 --w=480 --out=out/check/s03_a.jpg
+node render.mjs --ep=<series>/NN --strip=<a>:<b> --cols=6 --w=320 --out=out/check/s03_strip.jpg   # every frame of a key motion
+node render.mjs --ep=<series>/NN --sheet=<t> --crop=x,y,w,h --w=600 --out=out/check/s03_face.jpg  # details
+node render.mjs --ep=<series>/NN --clip=<a>:<b> --out=out/check/s03.mp4                             # with narration, to check sync
 ```
 
 Open every image with the Read tool and look. Check: does each read land on its word; is the focal thing big and
@@ -86,7 +86,7 @@ Exceptions in episode 01 (both sides owned by the same painter, or specified her
 
 ## Lessons from the test scene (s03)
 
-`episodes/01-wolves-to-dogs/scenes/s03.js` is the reference scene: read it before writing yours. What the test taught us:
+`series/kids-science/01-wolves-to-dogs/scenes/s03.js` is the reference scene: read it before writing yours. What the test taught us:
 - **Size.** Adult canids need `u` ≥ 22 even in wide shots; push the camera (zoom 1.8–2.2) for the character a line is
   about. A row of adults needs ~14u between centres. Pups: `pupOf(...)` at about 0.95 × the parents' `u`.
 - **Nothing pops into existence.** A thing that is about to act is on screen before it acts (the pinecone hangs on the
