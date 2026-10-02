@@ -26,7 +26,7 @@ run('ffmpeg', ['-y', '-loglevel', 'error', '-i', `${dir}/_av.mp4`, '-i', 'captio
   '-c:s', 'mov_text', '-metadata:s:s:0', 'language=eng', '-metadata:s:s:0', 'title=English',
   '-metadata', `title=${title} (v${n})`, '-movflags', '+faststart', mp4]);
 rmSync(`${dir}/_av.mp4`);
-for (const f of ['captions/episode.en.srt', 'captions/episode.en.vtt', 'docs/SCRIPT_TIMED.md', 'docs/PRODUCTION_NOTES.md']) copyFileSync(f, `${dir}/${f.split('/').pop()}`);
+for (const f of ['captions/episode.en.srt', 'captions/episode.en.vtt', 'docs/SCRIPT_TIMED.md', 'docs/PRODUCTION_NOTES.md', 'docs/BRIEF.md', 'docs/QUIZ.md']) if (existsSync(f)) copyFileSync(f, `${dir}/${f.split('/').pop()}`);
 console.log(`wrote ${dir}`);
 
 if (to) {

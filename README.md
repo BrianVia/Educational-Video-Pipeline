@@ -9,7 +9,7 @@ action is keyed to a narration word, so the voice, the pauses and the animation 
 | Series | Audience | Episodes |
 |---|---|---|
 | `series/kids-science/` | ages 7–10 | 01 · Biscuit's Wild Family: How Wolves Became Dogs (7:02, final v4) |
-| `series/software-engineering/` | working engineers | in progress: *Designing Data-Intensive Applications* (2nd ed.) ch. 6, Replication |
+| `series/software-engineering/` | working engineers | 01 · Leaders and Followers (DDIA 2e ch. 6, part 1 of 4; ~12:13) |
 
 Each series folder can hold a `series.json` and shared notes (audience, narrator, style) that its episodes follow.
 Source books live in `library/` and are never committed.
