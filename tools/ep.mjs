@@ -21,5 +21,6 @@ export function enterEpisode() {
   return process.cwd();
 }
 
-// The episode's settings (title, slug, narrator voice): episode.json in the episode folder.
-export const episode = () => JSON.parse(readFileSync('episode.json', 'utf8'));
+// The episode's settings (title, slug, narrator voice): its series' series.json, overridden by its own episode.json.
+const json = f => existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : {};
+export const episode = () => ({ ...json('../series.json'), ...json('episode.json') });
