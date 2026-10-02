@@ -17,6 +17,7 @@ crack | a short dry crack like a pencil line snapping, for a network link breaki
 
 ## s01
 
+clock_spin | a small clock's hands whirring forward quickly, a soft brief mechanical ticking, not alarming | 1
 
 ## s02
 
