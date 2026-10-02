@@ -42,6 +42,9 @@ What worked, what bit us, and the rule each lesson became. Read this before star
   barks landed within 2–5 dB of speech.
 - Targets that held up: −16 LUFS integrated, −1.5 dBTP, in 0.2 s windows ≥97% of loud speech has the score ≥12 dB and
   effects ≥8 dB below it. Check the score for vocals with speech-to-text (`tag_audio_events`).
+- ElevenLabs limits the tools handle: sound effects 0.5–30 s; a music composition chunk ≤120 s and a whole composition
+  ≤10 min (`tools/music.mjs` splits long scenes into chunks and long episodes into parts at scene breaks, then joins
+  them).
 - Captions from word timings: ≤2 lines × 42 characters, break at punctuation, ≥1 s each.
 - **Claude cannot hear.** Everything audio is measured (loudness, levels, transcripts); a person has to listen.
 

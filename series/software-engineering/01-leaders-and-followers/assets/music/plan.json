@@ -1,0 +1,209 @@
+{
+ "chunks": [
+  {
+   "scene": "s01",
+   "text": "[Intro] 2 a.m. on call, quiet and a little uneasy, a mystery to solve",
+   "duration_ms": 43120,
+   "positive_styles": [
+    "instrumental",
+    "thoughtful explainer underscore",
+    "minimal",
+    "warm",
+    "soft dynamics under narration",
+    "lo-fi",
+    "90 BPM",
+    "soft felt piano",
+    "low synth pad",
+    "gentle clock-like pulse"
+   ],
+   "negative_styles": [
+    "vocals",
+    "singing",
+    "choir",
+    "heavy drums",
+    "EDM drops",
+    "distortion",
+    "loud brass",
+    "horror",
+    "corporate jingle"
+   ],
+   "context_adherence": "high"
+  },
+  {
+   "scene": "s02",
+   "text": "[Verse] calm curiosity, laying out a simple picture",
+   "duration_ms": 82600,
+   "positive_styles": [
+    "felt piano",
+    "warm Rhodes",
+    "brushed hi-hat"
+   ],
+   "negative_styles": [
+    "vocals",
+    "singing",
+    "choir",
+    "heavy drums",
+    "EDM drops",
+    "distortion",
+    "loud brass",
+    "horror",
+    "corporate jingle"
+   ],
+   "context_adherence": "high"
+  },
+  {
+   "scene": "s03",
+   "text": "[Verse] a measured, steady pulse, weighing a trade-off",
+   "duration_ms": 112860,
+   "positive_styles": [
+    "Rhodes",
+    "upright bass",
+    "soft rim clicks"
+   ],
+   "negative_styles": [
+    "vocals",
+    "singing",
+    "choir",
+    "heavy drums",
+    "EDM drops",
+    "distortion",
+    "loud brass",
+    "horror",
+    "corporate jingle"
+   ],
+   "context_adherence": "high"
+  },
+  {
+   "scene": "s04",
+   "text": "[Verse] steady and methodical, catching up",
+   "duration_ms": 108740,
+   "positive_styles": [
+    "felt piano",
+    "warm pad",
+    "light shaker"
+   ],
+   "negative_styles": [
+    "vocals",
+    "singing",
+    "choir",
+    "heavy drums",
+    "EDM drops",
+    "distortion",
+    "loud brass",
+    "horror",
+    "corporate jingle"
+   ],
+   "context_adherence": "high"
+  },
+  {
+   "scene": "s05",
+   "text": "[Bridge] tension builds during a failure and failover, then settles",
+   "duration_ms": 85470,
+   "positive_styles": [
+    "low pad",
+    "pulsing synth bass",
+    "sparse piano"
+   ],
+   "negative_styles": [
+    "vocals",
+    "singing",
+    "choir",
+    "heavy drums",
+    "EDM drops",
+    "distortion",
+    "loud brass",
+    "horror",
+    "corporate jingle"
+   ],
+   "context_adherence": "high"
+  },
+  {
+   "scene": "s05",
+   "text": "[Bridge] tension builds during a failure and failover, then settles (continued)",
+   "duration_ms": 85470,
+   "positive_styles": [
+    "low pad",
+    "pulsing synth bass",
+    "sparse piano"
+   ],
+   "negative_styles": [
+    "vocals",
+    "singing",
+    "choir",
+    "heavy drums",
+    "EDM drops",
+    "distortion",
+    "loud brass",
+    "horror",
+    "corporate jingle"
+   ],
+   "context_adherence": "high"
+  },
+  {
+   "scene": "s06",
+   "text": "[Verse] analytical and light, comparing options",
+   "duration_ms": 59750,
+   "positive_styles": [
+    "plucked guitar",
+    "Rhodes",
+    "soft brushes"
+   ],
+   "negative_styles": [
+    "vocals",
+    "singing",
+    "choir",
+    "heavy drums",
+    "EDM drops",
+    "distortion",
+    "loud brass",
+    "horror",
+    "corporate jingle"
+   ],
+   "context_adherence": "high"
+  },
+  {
+   "scene": "s06",
+   "text": "[Verse] analytical and light, comparing options (continued)",
+   "duration_ms": 59750,
+   "positive_styles": [
+    "plucked guitar",
+    "Rhodes",
+    "soft brushes"
+   ],
+   "negative_styles": [
+    "vocals",
+    "singing",
+    "choir",
+    "heavy drums",
+    "EDM drops",
+    "distortion",
+    "loud brass",
+    "horror",
+    "corporate jingle"
+   ],
+   "context_adherence": "high"
+  },
+  {
+   "scene": "s07",
+   "text": "[Outro] resolution, the puzzle solved, calm and satisfied",
+   "duration_ms": 66980,
+   "positive_styles": [
+    "felt piano",
+    "warm strings pad",
+    "gentle bells"
+   ],
+   "negative_styles": [
+    "vocals",
+    "singing",
+    "choir",
+    "heavy drums",
+    "EDM drops",
+    "distortion",
+    "loud brass",
+    "horror",
+    "corporate jingle"
+   ],
+   "context_adherence": "high"
+  }
+ ]
+}

@@ -20,7 +20,9 @@ const f = ['[0:a]aformat=channel_layouts=stereo,asplit=3[vo][key][key2]'], stems
 if (music) {
   // The score was composed with one section per scene (assets/music/plan.json). When holds are added later, each section
   // is time-stretched (pitch kept) to its scene's new length instead of composing a new score.
-  const plan = JSON.parse(readFileSync('assets/music/plan.json', 'utf8')).chunks.map(c => c.duration_ms / 1000);
+  // section lengths as composed, one per scene (older plans have one chunk per scene and no scene ids)
+  const chunks = JSON.parse(readFileSync('assets/music/plan.json', 'utf8')).chunks, ids = Object.keys(JSON.parse(readFileSync('cues.js', 'utf8').match(/const CUES = (.*);/)[1]).scenes);
+  const plan = chunks[0].scene ? ids.map(id => chunks.filter(c => c.scene === id).reduce((s, c) => s + c.duration_ms, 0) / 1000) : chunks.map(c => c.duration_ms / 1000);
   const scenes = Object.values(JSON.parse(readFileSync('cues.js', 'utf8').match(/const CUES = (.*);/)[1]).scenes).map(([a, b]) => b - a);
   if (plan.length !== scenes.length) throw new Error('assets/music/plan.json and the scenes disagree: re-run tools/music.mjs');
   let at = 0; const parts = plan.map((d, i) => { const p = `[p${i}]atrim=${at.toFixed(3)}:${(at + d).toFixed(3)},asetpts=PTS-STARTPTS,atempo=${(d / scenes[i]).toFixed(5)}[q${i}]`; at += d; return p; });
