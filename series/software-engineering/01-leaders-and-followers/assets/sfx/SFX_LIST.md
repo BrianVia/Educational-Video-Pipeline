@@ -26,6 +26,8 @@ crack | a short dry crack like a pencil line snapping, for a network link breaki
 
 ## s04
 
+shutter | a single soft camera shutter click, close and gentle, for taking the snapshot | 0.5
+paper_tear | a small paper card torn off a strip, short and soft | 0.6
 
 ## s05
 
