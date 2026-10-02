@@ -27,6 +27,8 @@ clock_spin | a small clock's hands whirring forward quickly, a soft brief mechan
 
 ## s04
 
+shutter | a single soft camera shutter click, close and gentle, for taking the snapshot | 0.5
+paper_tear | a small paper card torn off a strip, short and soft | 0.6
 
 ## s05
 
