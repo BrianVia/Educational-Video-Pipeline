@@ -19,10 +19,10 @@ Source books live in `library/` and are never committed.
 | path | what it is |
 |---|---|
 | `series/<series>/NN-slug/` | One episode: `episode.txt` (narration + pauses), `episode.json` (title, voice), `scenes/`, `assets/` (voice, effects, score), `captions/`, `docs/` (research, storyboard, style, timed script, production notes), `studio.html`. Renders go to its `out/` (not committed). |
-| `src/` | Shared engine (`core.js`, `timeline.js`), the cast (`cast/canid.js` for every wolf, dog and fox; `cast/people.js`), and the world (`props.js`: environments, album, labels, threads, pointer, wipes). |
+| `src/` | Shared engine (`core.js`, `timeline.js`), the cast (`cast/canid.js` for every wolf, dog and fox; `cast/people.js`), the world (`props.js`: environments, album, labels, threads, pointer, wipes), and the systems kit (`systems.js`). |
 | `tools/` | Narration, timeline, effects, score, mix and delivery tools. Each runs inside an episode (`--ep=<series>/NN`). |
 | `render.mjs` | Headless renderer: contact sheets, strips, crops, clips, frames, sound cues. |
-| `docs/` | Shared guides: `LEARNINGS.md` (read first), `ANIMATION_GUIDE.md`, `CANID_API.md`, `WORLD_API.md`. |
+| `docs/` | Shared guides: `LEARNINGS.md` (read first), `ANIMATION_GUIDE.md`, and the kits: `CANID_API.md` + `WORLD_API.md` (animals, people, environments), `SYSTEMS_API.md` (servers, messages, logs, sequence diagrams). |
 | `.claude/skills/make-episode/` | The step-by-step recipe for making or revising an episode. |
 
 ## Make or revise an episode

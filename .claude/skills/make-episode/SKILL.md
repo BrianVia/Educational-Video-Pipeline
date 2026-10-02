@@ -9,13 +9,18 @@ The pipeline turns a topic into a finished 5–8 minute MP4 with captions. Share
 (`src/`, `tools/`, `render.mjs`); each episode lives in `series/<series>/NN-slug/`. Every tool runs inside one episode:
 pass `--ep=<series>/NN` (or `EPISODE=NN`, or run from inside the episode folder).
 
-Read first: `docs/LEARNINGS.md` (what went wrong last time), `docs/ANIMATION_GUIDE.md` (rules for scene code),
-`docs/CANID_API.md` and `docs/WORLD_API.md` (the shared cast and world). Episode 01 (`series/kids-science/01-wolves-to-dogs`) is
+Read first: `docs/LEARNINGS.md` (what went wrong last time), `docs/ANIMATION_GUIDE.md` (rules for scene code), the
+series' `STYLE.md` and `series.json` (audience, narrator, visual language), and the kit the series draws with:
+`docs/CANID_API.md` + `docs/WORLD_API.md` (kids-science: animals, people, environments) or `docs/SYSTEMS_API.md`
+(software-engineering: nodes, messages, logs, sequence diagrams, the duck). Book-based series: the source book lives
+in `library/` (git-ignored); research = a brief from the chapter (`docs/BRIEF.md`, `docs/QUIZ.md` for `/teach-me`),
+written in our own words. Episode 01 (`series/kids-science/01-wolves-to-dogs`) is
 the worked example for every file below.
 
 ## New episode
 
-1. **Folder.** `series/<series>/NN-slug/` with `episode.json` (`title`, `slug`, `voice`), `config.js`, `studio.html`, `scenes/`,
+1. **Folder.** `series/<series>/NN-slug/` with `episode.json` (`title`, `slug`; `voice` only to override the series'),
+   `music.json` (score styles per scene), `config.js`, `studio.html`, `scenes/`,
    `assets/{vo,sfx,music}`, `captions/`, `docs/`. Copy the shape of episode 01; start `scenes/` as empty IIFE stubs
    and list them in `studio.html` in order.
 2. **Research** (a subagent with web access): a fact sheet with a verdict and a kid-safe sentence per claim, sources
